@@ -1,0 +1,252 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
+import type { CategorySlug, ComplaintRecord, ComplaintStatus } from "@/types";
+import { ISSUE_CATEGORIES, SOLAPUR_WARDS } from "@/lib/constants";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { Toast } from "@/components/ui/Toast";
+import { ComplaintCard } from "@/components/common/ComplaintCard";
+import { DemoNoticeBanner } from "@/components/common/DemoNoticeBanner";
+import { EmptyState } from "@/components/common/EmptyState";
+import type { ToastMessage } from "@/types";
+
+interface ExploreComplaintsClientProps {
+  initialComplaints: ComplaintRecord[];
+}
+
+const STATUS_OPTIONS = [
+  { value: "all", label: "All Statuses" },
+  { value: "submitted", label: "Submitted" },
+  { value: "under_review", label: "Under Review" },
+  { value: "in_progress", label: "In Progress" },
+  { value: "resolved", label: "Resolved" },
+];
+
+export function ExploreComplaintsClient({
+  initialComplaints,
+}: ExploreComplaintsClientProps) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<CategorySlug | "all">("all");
+  const [selectedWard, setSelectedWard] = useState<string>("all");
+  const [selectedStatus, setSelectedStatus] = useState<ComplaintStatus | "all">("all");
+  const [upvotedIds, setUpvotedIds] = useState<Record<string, boolean>>({});
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const categoryOptions = useMemo(
+    () => [
+      { value: "all", label: "All Categories" },
+      ...ISSUE_CATEGORIES.map((c) => ({ value: c.slug, label: c.name })),
+    ],
+    []
+  );
+
+  const wardOptions = useMemo(
+    () => [
+      { value: "all", label: "All Solapur Wards" },
+      ...SOLAPUR_WARDS.map((w) => ({ value: w.id, label: w.name })),
+    ],
+    []
+  );
+
+  const filteredComplaints = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return initialComplaints.filter((item) => {
+      if (selectedCategory !== "all" && item.category !== selectedCategory) {
+        return false;
+      }
+      if (selectedWard !== "all" && item.wardId !== selectedWard) {
+        return false;
+      }
+      if (selectedStatus !== "all" && item.status !== selectedStatus) {
+        return false;
+      }
+      if (!query) return true;
+      return (
+        item.referenceId.toLowerCase().includes(query) ||
+        item.title.toLowerCase().includes(query) ||
+        item.description.toLowerCase().includes(query) ||
+        item.wardName.toLowerCase().includes(query) ||
+        item.address.toLowerCase().includes(query)
+      );
+    });
+  }, [
+    initialComplaints,
+    searchQuery,
+    selectedCategory,
+    selectedWard,
+    selectedStatus,
+  ]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== "" ||
+    selectedCategory !== "all" ||
+    selectedWard !== "all" ||
+    selectedStatus !== "all";
+
+  const handleResetFilters = () => {
+    setSearchQuery("");
+    setSelectedCategory("all");
+    setSelectedWard("all");
+    setSelectedStatus("all");
+  };
+
+  const handleToggleUpvote = (id: string) => {
+    const currentlyUpvoted = Boolean(upvotedIds[id]);
+    setUpvotedIds((prev) => ({
+      ...prev,
+      [id]: !currentlyUpvoted,
+    }));
+    const target = initialComplaints.find((c) => c.id === id);
+    setToast({
+      id: `${id}-${Date.now()}`,
+      variant: currentlyUpvoted ? "info" : "success",
+      title: currentlyUpvoted
+        ? "Support vote removed (demo)"
+        : "Citizen support recorded (demo)",
+      description: target
+        ? `${target.referenceId} — Upvote persistence connects to PostgreSQL in Phase 2.`
+        : undefined,
+    });
+  };
+
+  return (
+    <div className="space-y-6">
+      <DemoNoticeBanner message="Displaying demonstration complaint records across 10 Solapur wards. Search, filtering, and citizen support toggles operate locally on preview data in Phase 1." />
+
+      {/* Search & Filter Controls */}
+      <Card padding="md">
+        <search>
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="space-y-4"
+            aria-label="Filter public civic complaints"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-navy)]">
+                <SlidersHorizontal
+                  className="h-4 w-4 text-[var(--color-primary)]"
+                  aria-hidden="true"
+                />
+                <span>Search &amp; Filter Issues</span>
+              </div>
+              {hasActiveFilters ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleResetFilters}
+                  leftIcon={<RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />}
+                >
+                  Clear Filters
+                </Button>
+              ) : null}
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <Input
+                  id="explore-search"
+                  type="search"
+                  label="Keyword or Reference ID"
+                  placeholder="Search by CC-SOL-2026-0142, road, Saat Rasta..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  leadingIcon={<Search className="h-4 w-4" />}
+                  autoCorrect="off"
+                  spellCheck={false}
+                />
+              </div>
+
+              <div className="lg:col-span-3">
+                <Select
+                  id="explore-category"
+                  label="Category"
+                  value={selectedCategory}
+                  onChange={(e) =>
+                    setSelectedCategory(e.target.value as CategorySlug | "all")
+                  }
+                  options={categoryOptions}
+                />
+              </div>
+
+              <div className="lg:col-span-2">
+                <Select
+                  id="explore-ward"
+                  label="Ward"
+                  value={selectedWard}
+                  onChange={(e) => setSelectedWard(e.target.value)}
+                  options={wardOptions}
+                />
+              </div>
+
+              <div className="lg:col-span-2">
+                <Select
+                  id="explore-status"
+                  label="Status"
+                  value={selectedStatus}
+                  onChange={(e) =>
+                    setSelectedStatus(e.target.value as ComplaintStatus | "all")
+                  }
+                  options={STATUS_OPTIONS}
+                />
+              </div>
+            </div>
+          </form>
+        </search>
+      </Card>
+
+      {/* Results Summary */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-text-secondary)]">
+        <p>
+          Showing{" "}
+          <span className="font-semibold text-[var(--color-navy)] tabular-nums">
+            {filteredComplaints.length}
+          </span>{" "}
+          of{" "}
+          <span className="font-semibold text-[var(--color-navy)] tabular-nums">
+            {initialComplaints.length}
+          </span>{" "}
+          demonstration complaints
+        </p>
+        <p className="text-xs">
+          Click <span className="font-medium text-[var(--color-navy)]">Support</span> to
+          test interactive upvote state
+        </p>
+      </div>
+
+      {/* Results Grid or Empty State */}
+      {filteredComplaints.length === 0 ? (
+        <EmptyState
+          title="No complaints match your current filters"
+          description="Try broadening your keyword search or resetting the category, ward, and status filters to view all demonstration records."
+          action={
+            <Button variant="outline" onClick={handleResetFilters}>
+              Reset All Filters
+            </Button>
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filteredComplaints.map((complaint) => {
+            const isUpvoted = Boolean(upvotedIds[complaint.id]);
+            const displayCount = complaint.upvotes + (isUpvoted ? 1 : 0);
+            return (
+              <ComplaintCard
+                key={complaint.id}
+                complaint={complaint}
+                upvoted={isUpvoted}
+                upvoteCount={displayCount}
+                onUpvote={handleToggleUpvote}
+              />
+            );
+          })}
+        </div>
+      )}
+
+      <Toast toast={toast} onDismiss={() => setToast(null)} />
+    </div>
+  );
+}
