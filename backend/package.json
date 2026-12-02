@@ -1,0 +1,18 @@
+{
+  "name": "civiccare-backend",
+  "version": "1.0.0",
+  "description": "CivicCare Phase 1 Backend API (Node.js + Express + MySQL) for FSD-DBMS-EDADV-Combined-Project",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}

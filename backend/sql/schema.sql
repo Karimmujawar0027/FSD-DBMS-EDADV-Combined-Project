@@ -1,0 +1,10 @@
+-- ============================================================================
+-- CivicCare / SC2110 DBMS — Schema Placeholder (Phase 2)
+-- Target Dataset: Merged_Dataset_2020-2025_100k.csv (100,000 rows, 11 columns)
+-- Columns: Complaint ID, Category, Sub Category, Grievance Date, Ward Name,
+--          Grievance Status, Staff Remarks, Staff Name, Year, Source File,
+--          Source Row ID
+--
+-- Normalized MySQL DDL (CREATE DATABASE, tables, PKs, FKs, indexes) will be
+-- implemented here in Phase 2.
+-- ============================================================================

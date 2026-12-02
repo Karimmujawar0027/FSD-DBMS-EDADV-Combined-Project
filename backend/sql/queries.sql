@@ -1,0 +1,5 @@
+-- ============================================================================
+-- CivicCare / SC2110 DBMS — SQL Query Demonstrations Placeholder (Phase 2+)
+-- Analytical, aggregation, join, subquery, view, and SLA queries for SC2110
+-- DBMS demonstrations will be added here in upcoming phases.
+-- ============================================================================
