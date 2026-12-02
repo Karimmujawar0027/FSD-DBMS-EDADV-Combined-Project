@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
+import {
+  List,
+  Map as MapIcon,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
 import type { CategorySlug, ComplaintRecord, ComplaintStatus } from "@/types";
 import { ISSUE_CATEGORIES, SOLAPUR_WARDS } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +18,8 @@ import { Toast } from "@/components/ui/Toast";
 import { ComplaintCard } from "@/components/common/ComplaintCard";
 import { DemoNoticeBanner } from "@/components/common/DemoNoticeBanner";
 import { EmptyState } from "@/components/common/EmptyState";
+import { CivicMap } from "@/components/maps/CivicMap";
+import { cn } from "@/lib/utils";
 import type { ToastMessage } from "@/types";
 
 interface ExploreComplaintsClientProps {
@@ -33,6 +41,7 @@ export function ExploreComplaintsClient({
   const [selectedCategory, setSelectedCategory] = useState<CategorySlug | "all">("all");
   const [selectedWard, setSelectedWard] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<ComplaintStatus | "all">("all");
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [upvotedIds, setUpvotedIds] = useState<Record<string, boolean>>({});
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
@@ -199,7 +208,7 @@ export function ExploreComplaintsClient({
       </Card>
 
       {/* Results Summary */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-text-secondary)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--color-text-secondary)]">
         <p>
           Showing{" "}
           <span className="font-semibold text-[var(--color-navy)] tabular-nums">
@@ -211,13 +220,57 @@ export function ExploreComplaintsClient({
           </span>{" "}
           demonstration complaints
         </p>
-        <p className="text-xs">
-          Click <span className="font-medium text-[var(--color-navy)]">Support</span> to
-          test interactive upvote state
-        </p>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {viewMode === "list" ? (
+            <p className="hidden text-xs sm:block">
+              Click <span className="font-medium text-[var(--color-navy)]">Support</span> to
+              test interactive upvote state
+            </p>
+          ) : (
+            <p className="hidden text-xs sm:block">
+              Click any Solapur marker to view complaint summary
+            </p>
+          )}
+
+          <div
+            role="group"
+            aria-label="Issue display layout toggle"
+            className="inline-flex rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              aria-pressed={viewMode === "list"}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-3 py-1.5 text-xs font-semibold transition-colors",
+                viewMode === "list"
+                  ? "bg-[var(--color-navy)] text-[#FAFAFA]"
+                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-navy)]"
+              )}
+            >
+              <List className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>List View</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("map")}
+              aria-pressed={viewMode === "map"}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-3 py-1.5 text-xs font-semibold transition-colors",
+                viewMode === "map"
+                  ? "bg-[var(--color-navy)] text-[#FAFAFA]"
+                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-navy)]"
+              )}
+            >
+              <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Map View</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Results Grid or Empty State */}
+      {/* Results Grid, Map View, or Empty State */}
       {filteredComplaints.length === 0 ? (
         <EmptyState
           title="No complaints match your current filters"
@@ -227,6 +280,12 @@ export function ExploreComplaintsClient({
               Reset All Filters
             </Button>
           }
+        />
+      ) : viewMode === "map" ? (
+        <CivicMap
+          complaints={filteredComplaints}
+          enableClustering
+          heightClassName="h-[520px] sm:h-[600px]"
         />
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">

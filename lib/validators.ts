@@ -26,6 +26,16 @@ export const complaintSchema = z.object({
     .trim()
     .min(8, "Please provide a specific street address or landmark.")
     .max(240, "Address must be 240 characters or fewer."),
+  latitude: z
+    .number()
+    .min(-90, "Latitude must be valid.")
+    .max(90, "Latitude must be valid.")
+    .optional(),
+  longitude: z
+    .number()
+    .min(-180, "Longitude must be valid.")
+    .max(180, "Longitude must be valid.")
+    .optional(),
   isAnonymous: z.boolean(),
   isPublic: z.boolean(),
 });

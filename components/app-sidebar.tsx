@@ -10,6 +10,7 @@ import {
   DropletsIcon,
   FilePlus2Icon,
   LayoutDashboardIcon,
+  MapPinIcon,
   SearchCheckIcon,
   Settings2Icon,
   ShieldAlertIcon,
@@ -84,6 +85,11 @@ const CIVIC_SIDEBAR_DATA = {
       title: "Explore Issues",
       url: "/explore",
       icon: <CompassIcon />,
+    },
+    {
+      title: "Live Civic Map",
+      url: "/map",
+      icon: <MapPinIcon />,
     },
     {
       title: "Track Complaints",

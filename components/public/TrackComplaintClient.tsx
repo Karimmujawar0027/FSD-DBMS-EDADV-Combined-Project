@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
+  ArrowUpRight,
   Building2,
   Calendar,
   Camera,
@@ -14,8 +16,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { ComplaintRecord } from "@/types";
+import { SOLAPUR_MAP_CENTER } from "@/lib/constants";
 import { DEMO_COMPLAINTS } from "@/lib/demo-data";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonVariants } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Progress } from "@/components/ui/progress";
@@ -23,6 +26,12 @@ import { CategoryIcon } from "@/components/common/CategoryIcon";
 import { DemoNoticeBanner } from "@/components/common/DemoNoticeBanner";
 import { EmptyState } from "@/components/common/EmptyState";
 import { SeverityBadge, StatusBadge } from "@/components/common/StatusBadge";
+import { CivicMap } from "@/components/maps/CivicMap";
+import {
+  formatCoordinates,
+  hasExplicitCoordinates,
+  resolveComplaintPosition,
+} from "@/components/maps/map-utils";
 import { cn, formatCivicDate, formatCivicDateTime } from "@/lib/utils";
 
 const QUICK_SAMPLE_REFS = [
@@ -283,32 +292,51 @@ function TrackComplaintInner({ initialRef }: { initialRef: string }) {
           <aside className="lg:col-span-4 space-y-6">
             {/* Location Information */}
             <Card className="space-y-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--color-navy)]">
-                <MapPin className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
-                <h3>Location Information</h3>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[var(--color-navy)]">
+                  <MapPin className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                  <h3>Location Information</h3>
+                </div>
+                <span className="text-[11px] font-medium text-[var(--color-text-muted)]">
+                  Solapur OSM
+                </span>
               </div>
 
-              <div
-                className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-secondary)]"
-                aria-hidden="true"
-              >
-                <svg
-                  viewBox="0 0 320 140"
-                  className="h-32 w-full"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect width="320" height="140" fill="#F5F5F5" />
-                  <path
-                    d="M0 40H320M0 95H320M75 0V140M175 0V140M255 0V140"
-                    stroke="#D4D4D4"
-                    strokeWidth="2"
-                  />
-                  <path d="M0 72L320 56" stroke="#737373" strokeWidth="4" />
-                  <circle cx="175" cy="64" r="18" fill="#171717" fillOpacity="0.14" />
-                  <circle cx="175" cy="64" r="7" fill="#171717" />
-                </svg>
-              </div>
+              {(() => {
+                const resolvedPos = resolveComplaintPosition(matchedComplaint);
+                const explicit = hasExplicitCoordinates(matchedComplaint);
+
+                return (
+                  <>
+                    <CivicMap
+                      complaints={[matchedComplaint]}
+                      center={
+                        resolvedPos
+                          ? { lat: resolvedPos.lat, lng: resolvedPos.lng }
+                          : SOLAPUR_MAP_CENTER
+                      }
+                      zoom={explicit ? 15 : 13}
+                      heightClassName="h-[220px]"
+                      showResetControl={false}
+                      missingCoordinatesMessage="Exact GPS pin unavailable; displaying Solapur ward context."
+                    />
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-main)] px-3 py-2 text-[11px]">
+                      <span className="font-mono font-medium text-[var(--color-navy)] tabular-nums">
+                        {resolvedPos
+                          ? formatCoordinates({
+                              lat: resolvedPos.lat,
+                              lng: resolvedPos.lng,
+                            })
+                          : "Coordinates pending"}
+                      </span>
+                      <span className="text-[var(--color-text-muted)]">
+                        {resolvedPos?.isEstimated ? "Approx. demo pin" : "Reported pin"}
+                      </span>
+                    </div>
+                  </>
+                );
+              })()}
 
               <dl className="space-y-2.5 text-xs">
                 <div>
@@ -336,6 +364,17 @@ function TrackComplaintInner({ initialRef }: { initialRef: string }) {
                   </dd>
                 </div>
               </dl>
+
+              <Link
+                href={`/map?ward=${encodeURIComponent(matchedComplaint.wardId)}`}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "w-full justify-between"
+                )}
+              >
+                <span>Open Ward in Live Civic Map</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </Card>
 
             {/* SLA Information */}

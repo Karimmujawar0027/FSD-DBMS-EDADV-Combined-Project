@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import {
   Area,
   AreaChart,
@@ -15,20 +16,28 @@ import {
 } from "recharts";
 import {
   Activity,
+  ArrowUpRight,
   BarChart3,
   CheckCircle2,
   ClipboardList,
   Clock,
+  MapPin,
 } from "lucide-react";
 import type { AnalyticsTimeRange } from "@/types";
+import { SOLAPUR_WARDS } from "@/lib/constants";
 import {
   DEMO_ANALYTICS_TRENDS,
   DEMO_CATEGORY_DISTRIBUTION,
+  DEMO_COMPLAINTS,
   DEMO_WARD_DISTRIBUTION,
 } from "@/lib/demo-data";
+import { buttonVariants } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/Card";
 import { DemoNoticeBanner } from "@/components/common/DemoNoticeBanner";
 import { StatCard } from "@/components/common/StatCard";
+import { CivicMap } from "@/components/maps/CivicMap";
+import type { WardMapSummary } from "@/components/maps/map-utils";
 import { cn } from "@/lib/utils";
 
 const TIME_RANGES: Array<{ value: AnalyticsTimeRange; label: string }> = [
@@ -332,6 +341,115 @@ export function AnalyticsDashboardClient() {
             <div className="h-full w-full rounded-[var(--radius-md)] bg-[var(--color-bg-main)] animate-pulse" />
           )}
         </div>
+      </Card>
+
+      {/* Geographic Overview across Solapur Locations */}
+      <Card padding="lg" className="space-y-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-semibold text-[var(--color-navy)]">
+                Geographic Distribution Across Solapur
+              </h2>
+              <Badge variant="outline" className="text-[11px] font-medium">
+                Demo Location Centroids
+              </Badge>
+            </div>
+            <p className="text-xs text-[var(--color-text-secondary)]">
+              Spatial grouping of demonstration complaints by Solapur municipal ward center. Click any badge to inspect active vs. resolved counts.
+            </p>
+          </div>
+          <Link
+            href="/map"
+            className={buttonVariants({ variant: "secondary", size: "sm" })}
+          >
+            <span>Open Full Live Map</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {(() => {
+          const wardMapSummaries: WardMapSummary[] = SOLAPUR_WARDS.map((ward) => {
+            const matching = DEMO_COMPLAINTS.filter((c) => c.wardId === ward.id);
+            const resolvedCount = matching.filter(
+              (c) => c.status === "resolved"
+            ).length;
+            const activeCount = matching.length - resolvedCount;
+            const distMatch = DEMO_WARD_DISTRIBUTION.find((d) =>
+              d.ward.includes(`Ward ${ward.number}`)
+            );
+
+            return {
+              wardId: ward.id,
+              wardNumber: ward.number,
+              wardName: ward.name,
+              zone: ward.zone,
+              lat: ward.center?.lat ?? 17.6599,
+              lng: ward.center?.lng ?? 75.9064,
+              totalCount: distMatch
+                ? distMatch.resolved + distMatch.pending
+                : matching.length,
+              activeCount: distMatch ? distMatch.pending : activeCount,
+              resolvedCount: distMatch ? distMatch.resolved : resolvedCount,
+            };
+          });
+
+          const topActiveLocations = [...wardMapSummaries]
+            .sort((a, b) => b.activeCount - a.activeCount)
+            .slice(0, 5);
+
+          return (
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <CivicMap
+                  wardSummaries={wardMapSummaries}
+                  heightClassName="h-[380px]"
+                  zoom={12}
+                />
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-main)] p-4">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 border-b border-[var(--color-border)] pb-2.5">
+                    <MapPin
+                      className="h-4 w-4 text-[var(--color-navy)]"
+                      aria-hidden="true"
+                    />
+                    <h3 className="text-sm font-semibold text-[var(--color-navy)]">
+                      Top Active Solapur Areas
+                    </h3>
+                  </div>
+                  <ul className="space-y-2.5">
+                    {topActiveLocations.map((loc) => (
+                      <li
+                        key={loc.wardId}
+                        className="flex items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-xs"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-[var(--color-navy)]">
+                            {loc.wardName}
+                          </p>
+                          <p className="text-[11px] text-[var(--color-text-secondary)]">
+                            {loc.zone} • {loc.resolvedCount} resolved
+                          </p>
+                        </div>
+                        <Link
+                          href={`/map?ward=${encodeURIComponent(loc.wardId)}`}
+                          className="shrink-0 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-main)] px-2.5 py-0.5 font-semibold text-[var(--color-navy)] tabular-nums hover:bg-[var(--color-bg-secondary)]"
+                        >
+                          {loc.activeCount} active
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="text-[11px] leading-relaxed text-[var(--color-text-muted)]">
+                  Spatial centroids represent approximate demonstration ward locations; official boundary polygons are excluded until GIS integration.
+                </p>
+              </div>
+            </div>
+          );
+        })()}
       </Card>
     </div>
   );

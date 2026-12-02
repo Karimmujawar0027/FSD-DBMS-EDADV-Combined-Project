@@ -1,4 +1,11 @@
-import type { IssueCategory, NavItem, Ward } from "@/types";
+import type { IssueCategory, MapCoordinate, NavItem, Ward } from "@/types";
+
+export const SOLAPUR_MAP_CENTER: MapCoordinate = {
+  lat: 17.6599,
+  lng: 75.9064,
+};
+
+export const SOLAPUR_DEFAULT_ZOOM = 13;
 
 export const PLATFORM_META = {
   name: "CivicCare",
@@ -13,6 +20,7 @@ export const PLATFORM_META = {
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Explore Issues", href: "/explore" },
+  { label: "Live Map", href: "/map" },
   { label: "Track Complaint", href: "/track" },
   { label: "Analytics", href: "/analytics" },
   { label: "About", href: "/about" },
@@ -88,16 +96,76 @@ export const ISSUE_CATEGORIES: IssueCategory[] = [
 ];
 
 export const SOLAPUR_WARDS: Ward[] = [
-  { id: "ward-1", number: 1, name: "Ward 1 — Vijapur Road", zone: "South Zone" },
-  { id: "ward-4", number: 4, name: "Ward 4 — Hotgi Road", zone: "South-East Zone" },
-  { id: "ward-7", number: 7, name: "Ward 7 — Saat Rasta & Civil Lines", zone: "Central Zone" },
-  { id: "ward-9", number: 9, name: "Ward 9 — Railway Lines", zone: "Central Zone" },
-  { id: "ward-12", number: 12, name: "Ward 12 — Jule Solapur", zone: "South Zone" },
-  { id: "ward-15", number: 15, name: "Ward 15 — Akkalkot Road", zone: "East Zone" },
-  { id: "ward-18", number: 18, name: "Ward 18 — Siddheshwar Peth", zone: "Core City" },
-  { id: "ward-21", number: 21, name: "Ward 21 — Bhavani Peth", zone: "North Zone" },
-  { id: "ward-24", number: 24, name: "Ward 24 — Ashok Chowk", zone: "East Zone" },
-  { id: "ward-26", number: 26, name: "Ward 26 — Majrewadi", zone: "South-West Zone" },
+  {
+    id: "ward-1",
+    number: 1,
+    name: "Ward 1 — Vijapur Road",
+    zone: "South Zone",
+    center: { lat: 17.6388, lng: 75.8975 },
+  },
+  {
+    id: "ward-4",
+    number: 4,
+    name: "Ward 4 — Hotgi Road",
+    zone: "South-East Zone",
+    center: { lat: 17.6462, lng: 75.9278 },
+  },
+  {
+    id: "ward-7",
+    number: 7,
+    name: "Ward 7 — Saat Rasta & Civil Lines",
+    zone: "Central Zone",
+    center: { lat: 17.6615, lng: 75.9068 },
+  },
+  {
+    id: "ward-9",
+    number: 9,
+    name: "Ward 9 — Railway Lines",
+    zone: "Central Zone",
+    center: { lat: 17.6642, lng: 75.9154 },
+  },
+  {
+    id: "ward-12",
+    number: 12,
+    name: "Ward 12 — Jule Solapur",
+    zone: "South Zone",
+    center: { lat: 17.6328, lng: 75.9074 },
+  },
+  {
+    id: "ward-15",
+    number: 15,
+    name: "Ward 15 — Akkalkot Road",
+    zone: "East Zone",
+    center: { lat: 17.6696, lng: 75.9355 },
+  },
+  {
+    id: "ward-18",
+    number: 18,
+    name: "Ward 18 — Siddheshwar Peth",
+    zone: "Core City",
+    center: { lat: 17.6732, lng: 75.9036 },
+  },
+  {
+    id: "ward-21",
+    number: 21,
+    name: "Ward 21 — Bhavani Peth",
+    zone: "North Zone",
+    center: { lat: 17.6865, lng: 75.9012 },
+  },
+  {
+    id: "ward-24",
+    number: 24,
+    name: "Ward 24 — Ashok Chowk",
+    zone: "East Zone",
+    center: { lat: 17.6716, lng: 75.9218 },
+  },
+  {
+    id: "ward-26",
+    number: 26,
+    name: "Ward 26 — Majrewadi",
+    zone: "South-West Zone",
+    center: { lat: 17.6425, lng: 75.8862 },
+  },
 ];
 
 export const WORKFLOW_STEPS = [
@@ -135,6 +203,7 @@ export const FOOTER_LINKS = {
   quickLinks: [
     { label: "Home", href: "/" },
     { label: "Explore Issues", href: "/explore" },
+    { label: "Live Civic Map", href: "/map" },
     { label: "Report an Issue", href: "/report" },
     { label: "Track Complaint", href: "/track" },
     { label: "Public Analytics", href: "/analytics" },

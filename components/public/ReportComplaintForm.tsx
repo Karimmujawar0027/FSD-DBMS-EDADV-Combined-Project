@@ -8,12 +8,11 @@ import {
   Eye,
   EyeOff,
   Lock,
-  MapPin,
   Send,
   Shield,
   Trash2,
 } from "lucide-react";
-import type { CategorySlug, ComplaintSeverity } from "@/types";
+import type { CategorySlug, ComplaintSeverity, MapCoordinate } from "@/types";
 import { ISSUE_CATEGORIES, SOLAPUR_WARDS } from "@/lib/constants";
 import { complaintSchema, type ComplaintFormValues } from "@/lib/validators";
 import { Button } from "@/components/ui/Button";
@@ -24,6 +23,8 @@ import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { CategoryIcon } from "@/components/common/CategoryIcon";
 import { DemoNoticeBanner } from "@/components/common/DemoNoticeBanner";
+import { LocationPicker } from "@/components/maps/LocationPicker";
+import { formatCoordinates } from "@/components/maps/map-utils";
 import { cn } from "@/lib/utils";
 
 const VALID_CATEGORIES = new Set<CategorySlug>(
@@ -68,6 +69,8 @@ function ReportComplaintFormInner({
   const [description, setDescription] = useState("");
   const [wardId, setWardId] = useState("");
   const [address, setAddress] = useState("");
+  const [pickedCoordinates, setPickedCoordinates] =
+    useState<MapCoordinate | null>(null);
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [isPublic, setIsPublic] = useState(true);
   const [selectedFileNames, setSelectedFileNames] = useState<string[]>([]);
@@ -110,6 +113,8 @@ function ReportComplaintFormInner({
       description,
       wardId,
       address,
+      latitude: pickedCoordinates?.lat,
+      longitude: pickedCoordinates?.lng,
       isAnonymous,
       isPublic,
     });
@@ -140,6 +145,7 @@ function ReportComplaintFormInner({
     setDescription("");
     setWardId("");
     setAddress("");
+    setPickedCoordinates(null);
     setSeverity("medium");
     setIsAnonymous(false);
     setIsPublic(true);
@@ -318,29 +324,18 @@ function ReportComplaintFormInner({
                   />
                 </div>
 
-                {/* Location Selection Placeholder */}
-                <div className="rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg-main)] p-4 sm:p-5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-primary-border)] bg-[var(--color-surface)] text-[var(--color-primary)]">
-                        <MapPin className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div className="space-y-1">
-                        <p className="text-sm font-semibold text-[var(--color-navy)]">
-                          Interactive Map Pin Selection (Phase 2 Placeholder)
-                        </p>
-                        <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                          GIS coordinate pinning and Solapur ward boundary geofencing
-                          will be connected in a future phase. For Phase 1, ward +
-                          landmark address fields capture location context.
-                        </p>
-                      </div>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-medium text-[var(--color-text-secondary)]">
-                      GIS Pending Phase 2
-                    </span>
-                  </div>
-                </div>
+                {/* Interactive OpenStreetMap Pin Picker */}
+                <LocationPicker
+                  wardId={wardId}
+                  selectedPosition={pickedCoordinates}
+                  onPositionChange={setPickedCoordinates}
+                  onAddressHint={(suggested) => {
+                    if (!address.trim()) {
+                      setAddress(suggested);
+                      clearFieldError("address");
+                    }
+                  }}
+                />
               </div>
 
               {/* Photo Upload UI Placeholder */}
@@ -581,6 +576,14 @@ function ReportComplaintFormInner({
               <dt className="font-semibold text-[var(--color-text-secondary)]">Ward &amp; Address</dt>
               <dd className="mt-0.5 text-[var(--color-navy)]">
                 {selectedWardObj?.name} — {address}
+              </dd>
+            </div>
+            <div className="border-b border-[var(--color-border)] pb-2">
+              <dt className="font-semibold text-[var(--color-text-secondary)]">Pinned Map Coordinates</dt>
+              <dd className="mt-0.5 font-mono text-[var(--color-navy)] tabular-nums">
+                {pickedCoordinates
+                  ? formatCoordinates(pickedCoordinates)
+                  : "No map pin attached (ward-level reference only)"}
               </dd>
             </div>
             <div>

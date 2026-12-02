@@ -31,11 +31,17 @@ export interface IssueCategory {
   illustrationPath: string;
 }
 
+export interface MapCoordinate {
+  lat: number;
+  lng: number;
+}
+
 export interface Ward {
   id: string;
   number: number;
   name: string;
   zone: string;
+  center?: MapCoordinate;
 }
 
 export interface ComplaintTimelineStep {
@@ -60,6 +66,9 @@ export interface ComplaintRecord {
   wardNumber: number;
   address: string;
   landmark: string;
+  latitude?: number;
+  longitude?: number;
+  isDemoCoordinates?: boolean;
   status: ComplaintStatus;
   severity: ComplaintSeverity;
   submittedAt: string;
