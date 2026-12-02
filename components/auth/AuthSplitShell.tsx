@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeft, CheckCircle2, Info } from "lucide-react";
 import { PLATFORM_META } from "@/lib/constants";
+import { CivicCareLogo } from "@/components/common/CivicCareLogo";
 
 export function AuthSplitShell({
   title,
@@ -23,24 +23,8 @@ export function AuthSplitShell({
         />
 
         <div className="relative space-y-8">
-          <Link href="/" className="inline-flex items-center gap-3">
-            <span className="inline-flex rounded-[10px] ring-1 ring-[#404040]">
-              <Image
-                src="/images/civiccare-logo.svg"
-                alt="CivicCare Logo"
-                width={40}
-                height={40}
-                className="h-10 w-10 rounded-[10px]"
-              />
-            </span>
-            <div className="flex flex-col leading-tight">
-              <span className="text-lg font-bold tracking-tight text-[#FAFAFA]">
-                {PLATFORM_META.name}
-              </span>
-              <span className="text-xs text-[#A3A3A3]">
-                {PLATFORM_META.subtitle}
-              </span>
-            </div>
+          <Link href="/" aria-label="CivicCare Home" className="inline-flex items-center group">
+            <CivicCareLogo variant="full" surface="dark" size={36} />
           </Link>
 
           <div className="space-y-4 pt-6">
@@ -102,17 +86,8 @@ export function AuthSplitShell({
             <span>Back to CivicCare Home</span>
           </Link>
 
-          <Link href="/" className="inline-flex items-center gap-2 lg:hidden">
-            <Image
-              src="/images/civiccare-logo.svg"
-              alt="CivicCare Logo"
-              width={28}
-              height={28}
-              className="h-7 w-7"
-            />
-            <span className="text-sm font-bold text-[var(--color-navy)]">
-              {PLATFORM_META.name}
-            </span>
+          <Link href="/" aria-label="CivicCare Home" className="inline-flex items-center lg:hidden group">
+            <CivicCareLogo variant="compact" surface="light" size={28} />
           </Link>
         </div>
 

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, LogIn, Menu, X } from "lucide-react";
-import { PLATFORM_META, PRIMARY_NAV_ITEMS } from "@/lib/constants";
+import { PRIMARY_NAV_ITEMS } from "@/lib/constants";
+import { CivicCareLogo } from "@/components/common/CivicCareLogo";
 import { buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -72,24 +72,10 @@ export function Navbar() {
         {/* Brand */}
         <Link
           href="/"
-          className="flex items-center gap-3 shrink-0 group focus-visible:rounded-[var(--radius-md)]"
+          aria-label="CivicCare Home"
+          className="flex items-center shrink-0 group focus-visible:rounded-[var(--radius-md)]"
         >
-          <Image
-            src="/images/civiccare-logo.svg"
-            alt="CivicCare Logo"
-            width={38}
-            height={38}
-            priority
-            className="h-9 w-9 sm:h-[38px] sm:w-[38px] shrink-0"
-          />
-          <div className="flex flex-col leading-tight">
-            <span className="text-base sm:text-[17px] font-bold tracking-tight text-[var(--color-navy)] group-hover:text-[var(--color-primary)] transition-colors">
-              {PLATFORM_META.name}
-            </span>
-            <span className="text-[11px] sm:text-xs font-medium text-[var(--color-text-secondary)]">
-              {PLATFORM_META.subtitle}
-            </span>
-          </div>
+          <CivicCareLogo variant="full" size={34} />
         </Link>
 
         {/* Center desktop navigation */}
@@ -172,23 +158,7 @@ export function Navbar() {
         <div className="flex h-full flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-4">
-              <div className="flex items-center gap-2.5">
-                <Image
-                  src="/images/civiccare-logo.svg"
-                  alt=""
-                  width={32}
-                  height={32}
-                  className="h-8 w-8"
-                />
-                <div className="flex flex-col leading-tight">
-                  <span className="text-sm font-bold text-[var(--color-navy)]">
-                    {PLATFORM_META.name}
-                  </span>
-                  <span className="text-[11px] text-[var(--color-text-secondary)]">
-                    {PLATFORM_META.subtitle}
-                  </span>
-                </div>
-              </div>
+              <CivicCareLogo variant="compact" size={28} showSubtitle />
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}

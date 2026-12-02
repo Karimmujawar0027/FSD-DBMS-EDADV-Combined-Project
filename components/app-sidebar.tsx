@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import {
   BarChart3Icon,
   Building2Icon,
@@ -17,6 +16,7 @@ import {
 } from "lucide-react"
 
 import { PLATFORM_META } from "@/lib/constants"
+import { CivicCareLogo } from "@/components/common/CivicCareLogo"
 import { NavMain } from "@/components/nav-main"
 import { NavProjects } from "@/components/nav-projects"
 import { NavUser } from "@/components/nav-user"
@@ -38,15 +38,7 @@ const CIVIC_SIDEBAR_DATA = {
   teams: [
     {
       name: `${PLATFORM_META.name} Portal`,
-      logo: (
-        <Image
-          src="/images/civiccare-logo.svg"
-          alt="CivicCare Logo"
-          width={20}
-          height={20}
-          className="h-5 w-5"
-        />
-      ),
+      logo: <CivicCareLogo variant="icon" size={22} />,
       plan: PLATFORM_META.municipality,
     },
     {

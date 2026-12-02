@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Building2, Info, Mail, MapPin } from "lucide-react";
 import { FOOTER_LINKS, PLATFORM_META } from "@/lib/constants";
+import { CivicCareLogo } from "@/components/common/CivicCareLogo";
 
 export function Footer() {
   return (
@@ -10,24 +10,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3 group">
-              <span className="inline-flex rounded-[10px] ring-1 ring-[#404040]">
-                <Image
-                  src="/images/civiccare-logo.svg"
-                  alt="CivicCare Logo"
-                  width={36}
-                  height={36}
-                  className="h-9 w-9 shrink-0 rounded-[10px]"
-                />
-              </span>
-              <div className="flex flex-col leading-tight">
-                <span className="text-base font-bold text-[#FAFAFA] group-hover:text-[#D4D4D4] transition-colors">
-                  {PLATFORM_META.name}
-                </span>
-                <span className="text-xs font-medium text-[#A3A3A3]">
-                  {PLATFORM_META.subtitle}
-                </span>
-              </div>
+            <Link href="/" aria-label="CivicCare Home" className="inline-flex items-center group">
+              <CivicCareLogo variant="full" surface="dark" size={34} />
             </Link>
             <p className="text-sm leading-relaxed text-[#A3A3A3] max-w-md">
               A structured civic complaint management and public analytics platform

@@ -1,5 +1,5 @@
-<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect width="40" height="40" rx="10" fill="#171717"/>
-  <path d="M20 7.5L30.5 11.75V19.6C30.5 26.15 26.02 31.65 20 33.25C13.98 31.65 9.5 26.15 9.5 19.6V11.75L20 7.5Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#FAFAFA" stroke-width="1.75" stroke-linejoin="round"/>
-  <path d="M15.75 20.25L18.75 23.25L24.75 16.75" stroke="#FAFAFA" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CivicCare">
+  <path d="M16 3C16 3 21.85 5.05 25.45 5.95C26.42 6.2 27.1 7.08 27.1 8.08V15.1C27.1 21.75 22.55 26.95 16.58 28.92C16.2 29.04 15.8 29.04 15.42 28.92C9.45 26.95 4.9 21.75 4.9 15.1V8.08C4.9 7.08 5.58 6.2 6.55 5.95C10.15 5.05 16 3 16 3Z" fill="#15803D"/>
+  <path d="M16 3C16 3 21.85 5.05 25.45 5.95C26.42 6.2 27.1 7.08 27.1 8.08V15.1C27.1 21.75 22.55 26.95 16.58 28.92C16.39 28.98 16.19 29.01 16 29.01V3Z" fill="#14532D" fill-opacity="0.24"/>
+  <path d="M11.1 16.15L14.35 19.4L21.15 12.45" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
