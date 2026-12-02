@@ -1,7 +1,14 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cn } from "@/lib/utils";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "danger";
+
 export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -23,17 +30,19 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
   lg: "min-h-[48px] px-6 py-3 text-base rounded-[var(--radius-lg)]",
 };
 
+export interface ButtonVariantsOptions {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  className?: string;
+}
+
 export function buttonVariants({
   variant = "primary",
   size = "md",
   fullWidth = false,
   className,
-}: {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  fullWidth?: boolean;
-  className?: string;
-} = {}): string {
+}: ButtonVariantsOptions = {}) {
   return cn(
     "inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150 select-none cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed",
     VARIANT_CLASSES[variant],
@@ -43,10 +52,11 @@ export function buttonVariants({
   );
 }
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends Omit<ButtonPrimitive.Props, "className"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   fullWidth?: boolean;
+  className?: string;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
 }
@@ -63,7 +73,8 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button
+    <ButtonPrimitive
+      data-slot="button"
       type={type}
       className={buttonVariants({ variant, size, fullWidth, className })}
       {...props}
@@ -71,6 +82,6 @@ export function Button({
       {leftIcon}
       <span>{children}</span>
       {rightIcon}
-    </button>
+    </ButtonPrimitive>
   );
 }

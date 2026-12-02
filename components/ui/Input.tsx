@@ -1,4 +1,6 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from "react";
+import { Label } from "@/components/ui/label";
+import { Input as ShadcnInput } from "@/components/ui/shadcn/input";
 import { cn } from "@/lib/utils";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -32,9 +34,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <div className={cn("flex flex-col gap-1.5", wrapperClassName)}>
       {label && id ? (
-        <label
+        <Label
           htmlFor={id}
-          className="text-sm font-medium text-[var(--color-text-primary)]"
+          className="text-sm font-medium text-[var(--color-text-primary)] gap-0"
         >
           {label}
           {required ? (
@@ -42,7 +44,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
               *
             </span>
           ) : null}
-        </label>
+        </Label>
       ) : null}
       {hint ? (
         <span id={hintId} className="text-xs text-[var(--color-text-secondary)]">
@@ -58,17 +60,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             {leadingIcon}
           </span>
         ) : null}
-        <input
+        <ShadcnInput
           ref={ref}
           id={id}
           required={required}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={describedBy}
           className={cn(
-            "w-full min-h-[44px] rounded-[var(--radius-md)] border bg-[var(--color-surface)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--color-text-primary)] placeholder:text-slate-400 transition-colors",
-            "border-[var(--color-border-strong)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/15",
+            "h-auto w-full min-h-[44px] rounded-[var(--radius-md)] border bg-[var(--color-surface)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--color-text-primary)] placeholder:text-slate-400 transition-colors",
+            "border-[var(--color-border-strong)] focus-visible:border-[var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/15",
             error &&
-              "border-[var(--color-danger)] bg-[var(--color-danger-bg)]/40 focus:border-[var(--color-danger)] focus:ring-[var(--color-danger)]/15",
+              "border-[var(--color-danger)] bg-[var(--color-danger-bg)]/40 focus-visible:border-[var(--color-danger)] focus-visible:ring-[var(--color-danger)]/15",
             Boolean(leadingIcon) && "pl-10",
             Boolean(trailingElement) && "pr-11",
             className
@@ -76,7 +78,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {...props}
         />
         {trailingElement ? (
-          <span className="absolute right-2 flex items-center">{trailingElement}</span>
+          <span className="absolute right-2 flex items-center">
+            {trailingElement}
+          </span>
         ) : null}
       </div>
       {error ? (

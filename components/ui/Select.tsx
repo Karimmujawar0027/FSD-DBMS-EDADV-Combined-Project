@@ -1,5 +1,14 @@
-import { forwardRef, type SelectHTMLAttributes } from "react";
-import { ChevronDown } from "lucide-react";
+"use client";
+
+import type { ChangeEvent } from "react";
+import { Label } from "@/components/ui/label";
+import {
+  Select as ShadcnSelect,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/shadcn/select";
 import { cn } from "@/lib/utils";
 
 export interface SelectOption {
@@ -7,40 +16,58 @@ export interface SelectOption {
   label: string;
 }
 
-export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+export interface SelectProps {
+  id?: string;
+  name?: string;
   label?: string;
   hint?: string;
   error?: string;
+  required?: boolean;
+  disabled?: boolean;
   options: SelectOption[];
   placeholder?: string;
+  value?: string;
+  onChange?: (event: ChangeEvent<HTMLSelectElement>) => void;
+  className?: string;
   wrapperClassName?: string;
 }
 
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  {
-    id,
-    label,
-    hint,
-    error,
-    required,
-    options,
-    placeholder,
-    className,
-    wrapperClassName,
-    ...props
-  },
-  ref
-) {
+export function Select({
+  id,
+  name,
+  label,
+  hint,
+  error,
+  required,
+  disabled,
+  options,
+  placeholder,
+  value = "",
+  onChange,
+  className,
+  wrapperClassName,
+}: SelectProps) {
   const hintId = id && hint ? `${id}-hint` : undefined;
   const errorId = id && error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const selectedOption = options.find((option) => option.value === value);
+
+  const handleValueChange = (nextValue: string | null) => {
+    if (!onChange) return;
+    const resolvedValue = nextValue ?? "";
+    const syntheticEvent = {
+      target: { value: resolvedValue, name: name ?? "" },
+      currentTarget: { value: resolvedValue, name: name ?? "" },
+    } as ChangeEvent<HTMLSelectElement>;
+    onChange(syntheticEvent);
+  };
 
   return (
     <div className={cn("flex flex-col gap-1.5", wrapperClassName)}>
       {label && id ? (
-        <label
+        <Label
           htmlFor={id}
-          className="text-sm font-medium text-[var(--color-text-primary)]"
+          className="text-sm font-medium text-[var(--color-text-primary)] gap-0"
         >
           {label}
           {required ? (
@@ -48,41 +75,45 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
               *
             </span>
           ) : null}
-        </label>
+        </Label>
       ) : null}
       {hint ? (
         <span id={hintId} className="text-xs text-[var(--color-text-secondary)]">
           {hint}
         </span>
       ) : null}
-      <div className="relative">
-        <select
-          ref={ref}
+      <ShadcnSelect
+        name={name}
+        required={required}
+        disabled={disabled}
+        value={value === "" ? null : value}
+        onValueChange={handleValueChange}
+      >
+        <SelectTrigger
           id={id}
-          required={required}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={describedBy}
           className={cn(
-            "w-full min-h-[44px] appearance-none rounded-[var(--radius-md)] border bg-[var(--color-surface)] pl-3.5 pr-10 py-2.5 text-base sm:text-sm text-[var(--color-text-primary)] transition-colors",
-            "border-[var(--color-border-strong)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/15",
+            "h-auto w-full min-h-[44px] rounded-[var(--radius-md)] border bg-[var(--color-surface)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--color-text-primary)] transition-colors",
+            "border-[var(--color-border-strong)] focus-visible:border-[var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/15",
+            "data-placeholder:text-slate-400",
             error &&
-              "border-[var(--color-danger)] bg-[var(--color-danger-bg)]/40 focus:border-[var(--color-danger)] focus:ring-[var(--color-danger)]/15",
+              "border-[var(--color-danger)] bg-[var(--color-danger-bg)]/40 focus-visible:border-[var(--color-danger)] focus-visible:ring-[var(--color-danger)]/15",
             className
           )}
-          {...props}
         >
-          {placeholder ? <option value="">{placeholder}</option> : null}
-          {options.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
+          <SelectValue placeholder={placeholder}>
+            {selectedOption ? selectedOption.label : placeholder}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent className="bg-[var(--color-surface)] text-[var(--color-text-primary)] border border-[var(--color-border)] shadow-[var(--shadow-md)]">
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
           ))}
-        </select>
-        <ChevronDown
-          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--color-text-secondary)]"
-          aria-hidden="true"
-        />
-      </div>
+        </SelectContent>
+      </ShadcnSelect>
       {error ? (
         <p id={errorId} className="text-xs font-medium text-[var(--color-danger)]">
           {error}
@@ -90,4 +121,4 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       ) : null}
     </div>
   );
-});
+}

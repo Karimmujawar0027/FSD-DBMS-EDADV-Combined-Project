@@ -2,6 +2,15 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ComplaintRecord } from "@/types";
 import { StatusBadge } from "@/components/common/StatusBadge";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { cn, formatCivicDate } from "@/lib/utils";
 
 export interface ComplaintTableProps {
@@ -23,41 +32,41 @@ export function ComplaintTable({
       )}
     >
       {/* Desktop / Tablet structured table */}
-      <div className="hidden md:block overflow-x-auto">
-        <table className="w-full border-collapse text-left">
-          <caption className="sr-only">{caption}</caption>
-          <thead>
-            <tr className="border-b border-[var(--color-border)] bg-[var(--color-bg-secondary)]/70 text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
-              <th scope="col" className="px-5 py-3.5">
+      <div className="hidden md:block">
+        <Table className="border-collapse text-left">
+          <TableCaption className="sr-only mt-0">{caption}</TableCaption>
+          <TableHeader>
+            <TableRow className="border-b border-[var(--color-border)] bg-[var(--color-bg-secondary)]/70 hover:bg-[var(--color-bg-secondary)]/70 text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[var(--color-text-secondary)]">
                 Complaint Reference
-              </th>
-              <th scope="col" className="px-5 py-3.5">
+              </TableHead>
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[var(--color-text-secondary)]">
                 Issue
-              </th>
-              <th scope="col" className="px-5 py-3.5">
+              </TableHead>
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[var(--color-text-secondary)]">
                 Ward
-              </th>
-              <th scope="col" className="px-5 py-3.5">
+              </TableHead>
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[var(--color-text-secondary)]">
                 Date
-              </th>
-              <th scope="col" className="px-5 py-3.5">
+              </TableHead>
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[var(--color-text-secondary)]">
                 Status
-              </th>
-              <th scope="col" className="px-5 py-3.5 text-right">
+              </TableHead>
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-right text-xs font-semibold text-[var(--color-text-secondary)]">
                 Action
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--color-border)] text-sm">
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody className="divide-y divide-[var(--color-border)] text-sm">
             {complaints.map((item) => (
-              <tr
+              <TableRow
                 key={item.id}
-                className="transition-colors hover:bg-[var(--color-bg-main)]"
+                className="border-[var(--color-border)] transition-colors hover:bg-[var(--color-primary-soft)]/30"
               >
-                <td className="px-5 py-4 font-mono text-xs font-semibold text-[var(--color-navy)] whitespace-nowrap">
+                <TableCell className="px-5 py-4 font-mono text-xs font-semibold text-[var(--color-navy)] whitespace-nowrap">
                   {item.referenceId}
-                </td>
-                <td className="px-5 py-4">
+                </TableCell>
+                <TableCell className="px-5 py-4 whitespace-normal">
                   <div className="max-w-md space-y-0.5">
                     <Link
                       href={`/track?ref=${encodeURIComponent(item.referenceId)}`}
@@ -69,17 +78,17 @@ export function ComplaintTable({
                       {item.categoryLabel}
                     </p>
                   </div>
-                </td>
-                <td className="px-5 py-4 text-xs sm:text-sm text-[var(--color-text-tertiary)] whitespace-nowrap">
+                </TableCell>
+                <TableCell className="px-5 py-4 text-xs sm:text-sm text-[var(--color-text-tertiary)] whitespace-nowrap">
                   {item.wardName}
-                </td>
-                <td className="px-5 py-4 text-xs sm:text-sm text-[var(--color-text-secondary)] whitespace-nowrap tabular-nums">
+                </TableCell>
+                <TableCell className="px-5 py-4 text-xs sm:text-sm text-[var(--color-text-secondary)] whitespace-nowrap tabular-nums">
                   {formatCivicDate(item.submittedAt)}
-                </td>
-                <td className="px-5 py-4 whitespace-nowrap">
+                </TableCell>
+                <TableCell className="px-5 py-4 whitespace-nowrap">
                   <StatusBadge status={item.status} />
-                </td>
-                <td className="px-5 py-4 text-right whitespace-nowrap">
+                </TableCell>
+                <TableCell className="px-5 py-4 text-right whitespace-nowrap">
                   <Link
                     href={`/track?ref=${encodeURIComponent(item.referenceId)}`}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
@@ -87,19 +96,19 @@ export function ComplaintTable({
                     <span>Track</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
 
       {/* Mobile stacked view (zero horizontal overflow) */}
       <ul className="divide-y divide-[var(--color-border)] md:hidden">
         {complaints.map((item) => (
-          <li key={item.id} className="p-4 space-y-2.5">
+          <li key={item.id} className="p-4 space-y-2.5 transition-colors hover:bg-[var(--color-bg-main)]/70">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-semibold text-[var(--color-navy)]">
+              <span className="rounded border border-[var(--color-border)] bg-[var(--color-bg-main)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--color-navy)]">
                 {item.referenceId}
               </span>
               <StatusBadge status={item.status} />

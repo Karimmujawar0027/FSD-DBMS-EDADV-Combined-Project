@@ -18,6 +18,7 @@ import { DEMO_COMPLAINTS } from "@/lib/demo-data";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
+import { Progress } from "@/components/ui/progress";
 import { CategoryIcon } from "@/components/common/CategoryIcon";
 import { DemoNoticeBanner } from "@/components/common/DemoNoticeBanner";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -46,6 +47,14 @@ function TrackComplaintInner({ initialRef }: { initialRef: string }) {
   const matchedComplaint: ComplaintRecord | undefined = DEMO_COMPLAINTS.find(
     (c) => c.referenceId.toLowerCase() === activeRef.trim().toLowerCase()
   );
+
+  const resolutionStage = matchedComplaint
+    ? matchedComplaint.timeline.find((step) => step.active)?.step ??
+      matchedComplaint.timeline.filter((step) => step.completed).length
+    : 0;
+  const resolutionProgress = matchedComplaint
+    ? Math.round((resolutionStage / matchedComplaint.timeline.length) * 100)
+    : 0;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -206,13 +215,19 @@ function TrackComplaintInner({ initialRef }: { initialRef: string }) {
 
             {/* Four-Step Status Timeline */}
             <Card padding="lg" className="space-y-5">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-lg font-semibold text-[var(--color-navy)]">
-                  Four-Step Action Timeline
-                </h3>
-                <span className="text-xs font-medium text-[var(--color-text-secondary)]">
-                  Standard CivicCare Lifecycle
-                </span>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-lg font-semibold text-[var(--color-navy)]">
+                    Four-Step Action Timeline
+                  </h3>
+                  <span className="text-xs font-medium text-[var(--color-primary)] tabular-nums">
+                    Stage {resolutionStage} of {matchedComplaint.timeline.length} • {resolutionProgress}%
+                  </span>
+                </div>
+                <Progress
+                  value={resolutionProgress}
+                  aria-label={`Complaint resolution progress: Stage ${resolutionStage} of ${matchedComplaint.timeline.length}`}
+                />
               </div>
 
               <ol className="relative space-y-5 pl-6 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-[var(--color-border)]">

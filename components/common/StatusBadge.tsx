@@ -8,6 +8,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import type { ComplaintSeverity, ComplaintStatus } from "@/types";
+import { Badge } from "@/components/ui/badge";
 import { cn, getSeverityLabel, getStatusLabel } from "@/lib/utils";
 
 const STATUS_STYLES: Record<
@@ -16,12 +17,12 @@ const STATUS_STYLES: Record<
 > = {
   submitted: {
     classes:
-      "bg-[var(--color-bg-secondary)] text-[var(--color-text-tertiary)] border-[var(--color-border)]",
+      "bg-slate-100/90 text-slate-700 border-slate-200/90",
     Icon: FileCheck2,
   },
   under_review: {
     classes:
-      "bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning-border)]",
+      "bg-[var(--color-warning-bg)] text-amber-800 border-[var(--color-warning-border)]",
     Icon: Eye,
   },
   in_progress: {
@@ -46,16 +47,17 @@ export function StatusBadge({
   const { classes, Icon } = STATUS_STYLES[status];
 
   return (
-    <span
+    <Badge
+      variant="outline"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+        "h-auto gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold leading-none whitespace-nowrap shadow-[0_1px_1px_rgba(16,24,40,0.03)]",
         classes,
         className
       )}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>{getStatusLabel(status)}</span>
-    </span>
+    </Badge>
   );
 }
 
@@ -64,16 +66,16 @@ const SEVERITY_STYLES: Record<
   { classes: string; Icon: typeof AlertTriangle | null }
 > = {
   low: {
-    classes: "bg-slate-100 text-slate-600 border-slate-200",
+    classes: "bg-slate-100/90 text-slate-600 border-slate-200/90",
     Icon: null,
   },
   medium: {
-    classes: "bg-sky-50 text-sky-700 border-sky-200",
+    classes: "bg-sky-50 text-sky-700 border-sky-200/90",
     Icon: null,
   },
   high: {
     classes:
-      "bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning-border)]",
+      "bg-[var(--color-warning-bg)] text-amber-800 border-[var(--color-warning-border)]",
     Icon: AlertTriangle,
   },
   critical: {
@@ -93,9 +95,10 @@ export function SeverityBadge({
   const { classes, Icon } = SEVERITY_STYLES[severity];
 
   return (
-    <span
+    <Badge
+      variant="outline"
       className={cn(
-        "inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2 py-0.5 text-[12px] font-medium whitespace-nowrap",
+        "h-auto gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-[11px] font-semibold leading-none whitespace-nowrap shadow-[0_1px_1px_rgba(16,24,40,0.03)]",
         classes,
         className
       )}
@@ -103,9 +106,9 @@ export function SeverityBadge({
       {Icon ? (
         <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
       ) : (
-        <ShieldAlert className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
+        <ShieldAlert className="h-3 w-3 shrink-0 opacity-75" aria-hidden="true" />
       )}
       <span>{getSeverityLabel(severity)} Priority</span>
-    </span>
+    </Badge>
   );
 }

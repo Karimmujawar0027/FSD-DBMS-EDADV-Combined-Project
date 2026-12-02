@@ -1,18 +1,28 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ComponentProps } from "react";
+import {
+  Card as ShadcnCard,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/shadcn/card";
 import { cn } from "@/lib/utils";
 
-export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  padding?: "none" | "sm" | "md" | "lg";
-  interactive?: boolean;
-  children: ReactNode;
-}
+export type CardPadding = "none" | "sm" | "md" | "lg";
 
-const PADDING_MAP = {
-  none: "",
+const PADDING_CLASSES: Record<CardPadding, string> = {
+  none: "py-0",
   sm: "p-4",
   md: "p-5 sm:p-6",
   lg: "p-6 sm:p-8",
-} as const;
+};
+
+export interface CardProps extends ComponentProps<typeof ShadcnCard> {
+  padding?: CardPadding;
+  interactive?: boolean;
+}
 
 export function Card({
   padding = "md",
@@ -22,59 +32,26 @@ export function Card({
   ...props
 }: CardProps) {
   return (
-    <div
+    <ShadcnCard
       className={cn(
-        "bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-lg)] shadow-[var(--shadow-xs)]",
+        "gap-0 bg-[var(--color-surface)] border border-[var(--color-border)] ring-0 rounded-[var(--radius-lg)] shadow-[var(--shadow-xs)] text-inherit",
         interactive &&
           "transition-all duration-150 hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-md)]",
-        PADDING_MAP[padding],
+        PADDING_CLASSES[padding],
         className
       )}
       {...props}
     >
       {children}
-    </div>
+    </ShadcnCard>
   );
 }
 
-export function CardHeader({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className={cn("flex flex-col gap-1 pb-4 border-b border-[var(--color-border)]", className)}>
-      {children}
-    </div>
-  );
-}
-
-export function CardTitle({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <h3 className={cn("text-lg font-semibold tracking-tight text-[var(--color-text-primary)]", className)}>
-      {children}
-    </h3>
-  );
-}
-
-export function CardDescription({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <p className={cn("text-sm text-[var(--color-text-secondary)]", className)}>
-      {children}
-    </p>
-  );
-}
+export {
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+};
