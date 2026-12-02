@@ -9,10 +9,11 @@ export interface CivicCareLogoProps {
    */
   variant?: "full" | "compact" | "icon";
   /**
-   * "light": For white/light backgrounds (#171717 wordmark)
-   * "dark": For dark #171717 surfaces (#FAFAFA wordmark + subtle green backing)
+   * "auto": Adapts cleanly to light and .dark CSS themes
+   * "light": Forces dark text and forest green emblem for light backgrounds
+   * "dark": Forces high-contrast soft-green/white emblem and white text for dark panels
    */
-  surface?: "light" | "dark";
+  surface?: "auto" | "light" | "dark";
   /** Symbol size in pixels */
   size?: number;
   /** Optional subtitle override */
@@ -25,14 +26,28 @@ export interface CivicCareLogoProps {
 
 export function CivicCareSymbol({
   size = 34,
-  surface = "light",
+  surface = "auto",
   className,
 }: {
   size?: number;
-  surface?: "light" | "dark";
+  surface?: "auto" | "light" | "dark";
   className?: string;
 }) {
-  const svgMark = (
+  const primaryFillClass =
+    surface === "dark"
+      ? "fill-[#DCFCE7]"
+      : surface === "light"
+        ? "fill-[#228B22]"
+        : "fill-[#228B22] dark:fill-[#DCFCE7]";
+
+  const secondaryFillClass =
+    surface === "dark"
+      ? "fill-[#228B22]"
+      : surface === "light"
+        ? "fill-[#14532D]"
+        : "fill-[#14532D] dark:fill-[#228B22]";
+
+  return (
     <svg
       width={size}
       height={size}
@@ -40,49 +55,44 @@ export function CivicCareSymbol({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className={cn("shrink-0", surface === "light" ? className : undefined)}
+      className={cn("shrink-0", className)}
     >
-      {/* Simplified geometric civic crest */}
+      {/* Left nature silhouette: secondary forest tree */}
       <path
-        d="M16 3C16 3 21.85 5.05 25.45 5.95C26.42 6.2 27.1 7.08 27.1 8.08V15.1C27.1 21.75 22.55 26.95 16.58 28.92C16.2 29.04 15.8 29.04 15.42 28.92C9.45 26.95 4.9 21.75 4.9 15.1V8.08C4.9 7.08 5.58 6.2 6.55 5.95C10.15 5.05 16 3 16 3Z"
-        fill="#15803D"
+        d="M6.8 12.2L10.1 22.2H3.5L6.8 12.2Z"
+        className={secondaryFillClass}
       />
-      {/* Subtle secondary green facet for balanced architectural depth */}
+
+      {/* Right city silhouette: secondary modern mid-rise building */}
       <path
-        d="M16 3C16 3 21.85 5.05 25.45 5.95C26.42 6.2 27.1 7.08 27.1 8.08V15.1C27.1 21.75 22.55 26.95 16.58 28.92C16.39 28.98 16.19 29.01 16 29.01V3Z"
-        fill="#14532D"
-        fillOpacity="0.24"
+        d="M22.3 10.8H27.8C28.13 10.8 28.4 11.07 28.4 11.4V22.9H22.3V10.8Z"
+        className={secondaryFillClass}
       />
-      {/* Clean resolved civic checkmark */}
+
+      {/* Left nature silhouette: primary geometric tree merging toward center */}
       <path
-        d="M11.1 16.15L14.35 19.4L21.15 12.45"
-        stroke="#FFFFFF"
-        strokeWidth="2.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M11.6 6.2L15.7 21.8H7.5L11.6 6.2Z"
+        className={primaryFillClass}
+      />
+
+      {/* Right city silhouette: primary tall sleek civic tower */}
+      <path
+        d="M15.6 7.3L20.8 4.8C21.13 4.65 21.5 4.89 21.5 5.25V21.9H15.6V7.3Z"
+        className={primaryFillClass}
+      />
+
+      {/* Unified curved civic horizon joining forest and city */}
+      <path
+        d="M3.2 24.4C10.8 21.9 21.2 21.9 28.8 24.4V26.8C21.2 24.4 10.8 24.4 3.2 26.8V24.4Z"
+        className={primaryFillClass}
       />
     </svg>
   );
-
-  if (surface === "dark") {
-    return (
-      <span
-        className={cn(
-          "inline-flex shrink-0 items-center justify-center rounded-[10px] border border-[#DCFCE7]/85 bg-[#F0FDF4] p-1",
-          className
-        )}
-      >
-        {svgMark}
-      </span>
-    );
-  }
-
-  return svgMark;
 }
 
 export function CivicCareLogo({
   variant = "compact",
-  surface = "light",
+  surface = "auto",
   size,
   subtitle = PLATFORM_META.subtitle,
   showSubtitle,
@@ -102,29 +112,46 @@ export function CivicCareLogo({
     );
   }
 
+  const civicTextClass =
+    surface === "dark"
+      ? "text-[#FFFFFF]"
+      : surface === "light"
+        ? "text-[#171717]"
+        : "text-[#171717] dark:text-[#FFFFFF]";
+
+  const careTextClass =
+    surface === "dark"
+      ? "text-[#DCFCE7]"
+      : surface === "light"
+        ? "text-[#166534] group-hover:text-[#228B22]"
+        : "text-[#166534] dark:text-[#DCFCE7] group-hover:text-[#228B22]";
+
+  const subtitleClass =
+    surface === "dark"
+      ? "text-[#A3A3A3]"
+      : surface === "light"
+        ? "text-[#737373]"
+        : "text-[#737373] dark:text-[#A3A3A3]";
+
   return (
     <span className={cn("inline-flex items-center gap-2.5 shrink-0", className)}>
-      <CivicCareSymbol
-        size={surface === "dark" ? Math.max(20, resolvedSize - 6) : resolvedSize}
-        surface={surface}
-      />
+      <CivicCareSymbol size={resolvedSize} surface={surface} />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] transition-colors",
-            surface === "dark"
-              ? "text-[#FAFAFA]"
-              : "text-[#171717] group-hover:text-[#15803D]",
+            "font-sans text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] transition-colors",
+            civicTextClass,
             wordmarkClassName
           )}
         >
-          CivicCare
+          <span>Civic</span>
+          <span className={cn("transition-colors", careTextClass)}>Care</span>
         </span>
         {shouldShowSubtitle ? (
           <span
             className={cn(
               "mt-1 text-[11px] font-medium tracking-normal",
-              surface === "dark" ? "text-[#A3A3A3]" : "text-[#737373]"
+              subtitleClass
             )}
           >
             {subtitle}

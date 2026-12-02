@@ -1,6 +1,10 @@
 <svg width="176" height="40" viewBox="0 0 176 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CivicCare">
-  <path d="M20 7C20 7 25.85 9.05 29.45 9.95C30.42 10.2 31.1 11.08 31.1 12.08V19.1C31.1 25.75 26.55 30.95 20.58 32.92C20.2 33.04 19.8 33.04 19.42 32.92C13.45 30.95 8.9 25.75 8.9 19.1V12.08C8.9 11.08 9.58 10.2 10.55 9.95C14.15 9.05 20 7 20 7Z" fill="#15803D"/>
-  <path d="M20 7C20 7 25.85 9.05 29.45 9.95C30.42 10.2 31.1 11.08 31.1 12.08V19.1C31.1 25.75 26.55 30.95 20.58 32.92C20.39 32.98 20.19 33.01 20 33.01V7Z" fill="#14532D" fill-opacity="0.24"/>
-  <path d="M15.1 20.15L18.35 23.4L25.15 16.45" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="42" y="26" fill="#171717" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.4">CivicCare</text>
+  <path d="M10.8 16.2L14.1 26.2H7.5L10.8 16.2Z" fill="#14532D"/>
+  <path d="M26.3 14.8H31.8C32.13 14.8 32.4 15.07 32.4 15.4V26.9H26.3V14.8Z" fill="#14532D"/>
+  <path d="M15.6 10.2L19.7 25.8H11.5L15.6 10.2Z" fill="#228B22"/>
+  <path d="M19.6 11.3L24.8 8.8C25.13 8.65 25.5 8.89 25.5 9.25V25.9H19.6V11.3Z" fill="#228B22"/>
+  <path d="M7.2 28.4C14.8 25.9 25.2 25.9 32.8 28.4V30.8C25.2 28.4 14.8 28.4 7.2 30.8V28.4Z" fill="#228B22"/>
+  <text x="42" y="26" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.4">
+    <tspan fill="#171717">Civic</tspan><tspan fill="#166534">Care</tspan>
+  </text>
 </svg>
