@@ -27,7 +27,10 @@ export function HeroSection() {
   );
 
   return (
-    <section className="relative border-b border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden">
+    <section
+      id="hero"
+      className="relative border-b border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden"
+    >
       <div
         className="pointer-events-none absolute inset-0 bg-civic-grid opacity-45"
         aria-hidden="true"

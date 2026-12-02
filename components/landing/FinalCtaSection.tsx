@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 
 export function FinalCtaSection() {
   return (
-    <section className="py-16 sm:py-20 bg-[#171717] text-[#FAFAFA]">
-      <div className="civic-container">
+    <section
+      id="get-started"
+      className="py-16 sm:py-20 bg-[#171717] text-[#FAFAFA]"
+    >
+      <ScrollReveal>
+        <div className="civic-container">
         <div className="mx-auto max-w-4xl text-center space-y-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">
             Solapur Civic Participation
@@ -32,7 +37,8 @@ export function FinalCtaSection() {
             </Link>
           </div>
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }

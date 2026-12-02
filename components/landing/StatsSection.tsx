@@ -10,6 +10,7 @@ import { DEMO_PLATFORM_STATS } from "@/lib/demo-data";
 import { buttonVariants } from "@/components/ui/Button";
 import { DemoNoticeBanner } from "@/components/common/DemoNoticeBanner";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { StatCard, type StatCardAccent } from "@/components/common/StatCard";
 
 const STAT_META: Record<
@@ -36,8 +37,12 @@ const STAT_META: Record<
 
 export function StatsSection() {
   return (
-    <section className="py-16 sm:py-20 border-b border-[var(--color-border)] bg-gradient-to-b from-[var(--color-bg-main)] to-[var(--color-bg-secondary)]/40">
-      <div className="civic-container space-y-8 sm:space-y-10">
+    <section
+      id="stats"
+      className="py-16 sm:py-20 border-b border-[var(--color-border)] bg-gradient-to-b from-[var(--color-bg-main)] to-[var(--color-bg-secondary)]/40"
+    >
+      <ScrollReveal>
+        <div className="civic-container space-y-8 sm:space-y-10">
         <SectionHeading
           eyebrow="Platform Snapshot (Demo Preview)"
           title="Civic Activity Overview"
@@ -75,7 +80,8 @@ export function StatsSection() {
         </div>
 
         <DemoNoticeBanner message="Statistics above are demonstration preview values designed to validate KPI presentation and layout density. They do not represent official verified Solapur Municipal Corporation counts." />
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }

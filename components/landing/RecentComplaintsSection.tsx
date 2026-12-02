@@ -3,14 +3,19 @@ import { ArrowRight } from "lucide-react";
 import { DEMO_COMPLAINTS } from "@/lib/demo-data";
 import { buttonVariants } from "@/components/ui/Button";
 import { ComplaintTable } from "@/components/common/ComplaintTable";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { SectionHeading } from "@/components/common/SectionHeading";
 
 export function RecentComplaintsSection() {
   const recentRecords = DEMO_COMPLAINTS.slice(0, 5);
 
   return (
-    <section className="py-16 sm:py-20 border-b border-[var(--color-border)] bg-[var(--color-surface)]">
-      <div className="civic-container space-y-8">
+    <section
+      id="recent-complaints"
+      className="py-16 sm:py-20 border-b border-[var(--color-border)] bg-[var(--color-surface)]"
+    >
+      <ScrollReveal>
+        <div className="civic-container space-y-8">
         <SectionHeading
           eyebrow="Public Log (Demo Records)"
           title="Recent Public Complaints"
@@ -27,7 +32,8 @@ export function RecentComplaintsSection() {
         />
 
         <ComplaintTable complaints={recentRecords} />
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }

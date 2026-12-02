@@ -150,6 +150,38 @@ html {
   color-scheme: light;
 }
 
+section[id],
+footer[id] {
+  scroll-margin-top: 116px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .civic-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 body {
   background-color: var(--color-bg-main);
   color: var(--color-text-primary);

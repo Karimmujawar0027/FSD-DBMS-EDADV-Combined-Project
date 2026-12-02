@@ -5,7 +5,7 @@ import { CivicCareLogo } from "@/components/common/CivicCareLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#262626] bg-[#171717] text-[#A3A3A3]">
+    <footer id="footer" className="border-t border-[#262626] bg-[#171717] text-[#A3A3A3]">
       <div className="civic-container py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
