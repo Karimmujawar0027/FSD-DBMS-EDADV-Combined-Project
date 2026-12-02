@@ -8,6 +8,7 @@ import {
   CompassIcon,
   DropletsIcon,
   FilePlus2Icon,
+  ImagesIcon,
   LayoutDashboardIcon,
   MapPinIcon,
   SearchCheckIcon,
@@ -82,6 +83,11 @@ const CIVIC_SIDEBAR_DATA = {
       title: "Live Civic Map",
       url: "/map",
       icon: <MapPinIcon />,
+    },
+    {
+      title: "Civic Gallery",
+      url: "/gallery",
+      icon: <ImagesIcon />,
     },
     {
       title: "Track Complaints",
