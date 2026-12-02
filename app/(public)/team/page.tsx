@@ -32,7 +32,7 @@ export default function TeamPage() {
         }
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
+      <div className="civic-container py-10 sm:py-12 space-y-10">
         {/* Team Summary Banner */}
         <Card padding="lg" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
@@ -43,7 +43,7 @@ export default function TeamPage() {
               <h2 className="text-lg font-bold text-[var(--color-navy)]">
                 Team {PLATFORM_META.teamName} — CivicCare Project
               </h2>
-              <p className="text-sm text-[var(--color-text-secondary)] max-w-2xl">
+              <p className="text-sm text-[var(--color-text-secondary)] max-w-3xl">
                 Rebuilding CivicCare from a React + Vite prototype into a scalable
                 Next.js App Router platform tailored for Solapur civic workflows.
               </p>

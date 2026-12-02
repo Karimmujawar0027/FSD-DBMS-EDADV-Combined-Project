@@ -67,7 +67,7 @@ export function ComplaintTable({
                   {item.referenceId}
                 </TableCell>
                 <TableCell className="px-5 py-4 whitespace-normal">
-                  <div className="max-w-md space-y-0.5">
+                  <div className="max-w-2xl space-y-0.5">
                     <Link
                       href={`/track?ref=${encodeURIComponent(item.referenceId)}`}
                       className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-primary)] transition-colors"

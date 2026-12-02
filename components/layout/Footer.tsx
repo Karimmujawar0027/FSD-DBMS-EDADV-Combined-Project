@@ -6,7 +6,7 @@ import { FOOTER_LINKS, PLATFORM_META } from "@/lib/constants";
 export function Footer() {
   return (
     <footer className="border-t border-[#262626] bg-[#171717] text-[#A3A3A3]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div className="civic-container py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
@@ -29,7 +29,7 @@ export function Footer() {
                 </span>
               </div>
             </Link>
-            <p className="text-sm leading-relaxed text-[#A3A3A3] max-w-sm">
+            <p className="text-sm leading-relaxed text-[#A3A3A3] max-w-md">
               A structured civic complaint management and public analytics platform
               designed to support transparent municipal workflows for{" "}
               <span className="font-medium text-[#FAFAFA]">

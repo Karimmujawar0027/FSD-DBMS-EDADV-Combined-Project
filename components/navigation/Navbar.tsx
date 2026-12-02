@@ -68,7 +68,7 @@ export function Navbar() {
           : "border-[#E5E5E5] bg-[#FFFFFF]"
       )}
     >
-      <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="civic-container flex h-16 sm:h-[72px] items-center justify-between gap-4">
         {/* Brand */}
         <Link
           href="/"

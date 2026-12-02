@@ -39,7 +39,7 @@ export default function CitizenProfilePage() {
           }
         />
 
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+        <div className="civic-container py-8 sm:py-10 space-y-6">
           <DemoNoticeBanner
             title="Profile Route Foundation"
             message="User profile persistence and ward notification preferences will be wired to Prisma + PostgreSQL in Phase 2."

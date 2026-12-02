@@ -159,6 +159,30 @@ body {
   overflow-x: clip;
 }
 
+/* Unified wide responsive layout container (~92-94% viewport on desktop, max 1680px) */
+.civic-container {
+  width: min(100% - 2rem, 1680px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .civic-container {
+    width: min(100% - 3rem, 1680px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .civic-container {
+    width: min(93vw, 1680px);
+  }
+}
+
+@media (min-width: 1536px) {
+  .civic-container {
+    width: min(92vw, 1680px);
+  }
+}
+
 /* Focus visibility */
 :focus-visible {
   outline: 2px solid var(--color-primary);

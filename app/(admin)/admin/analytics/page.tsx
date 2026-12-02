@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AdminAnalyticsPage() {
   return (
-    <div className="max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
           Departmental Insights

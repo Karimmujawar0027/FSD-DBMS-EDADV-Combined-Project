@@ -18,7 +18,7 @@ const WORKFLOW_ICONS = {
 export function HowItWorksSection() {
   return (
     <section className="py-16 sm:py-20 border-b border-[var(--color-border)] bg-[var(--color-surface)]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="civic-container space-y-10">
         <SectionHeading
           eyebrow="Transparent Workflow"
           title="How CivicCare Works"

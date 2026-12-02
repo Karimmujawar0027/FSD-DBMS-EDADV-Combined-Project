@@ -34,7 +34,7 @@ export function PageHeader({
         className
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="civic-container py-8 sm:py-10">
         {breadcrumbs && breadcrumbs.length > 0 ? (
           <nav aria-label="Breadcrumb" className="mb-4">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--color-text-secondary)]">
@@ -62,7 +62,7 @@ export function PageHeader({
         ) : null}
 
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl space-y-2.5">
+          <div className="max-w-4xl space-y-2.5">
             <div className="flex flex-wrap items-center gap-2.5">
               {eyebrow ? (
                 <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">

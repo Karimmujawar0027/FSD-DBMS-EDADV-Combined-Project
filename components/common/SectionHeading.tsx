@@ -25,12 +25,12 @@ export function SectionHeading({
       className={cn(
         "flex flex-col gap-4",
         isCentered
-          ? "items-center text-center mx-auto max-w-2xl"
+          ? "items-center text-center mx-auto max-w-3xl"
           : "sm:flex-row sm:items-end sm:justify-between",
         className
       )}
     >
-      <div className={cn("space-y-2", isCentered ? "items-center" : "max-w-2xl")}>
+      <div className={cn("space-y-2", isCentered ? "items-center" : "max-w-3xl")}>
         {eyebrow ? (
           <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
             {eyebrow}

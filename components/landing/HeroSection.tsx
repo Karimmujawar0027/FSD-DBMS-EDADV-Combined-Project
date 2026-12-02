@@ -32,20 +32,20 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 bg-civic-grid opacity-45"
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="civic-container relative py-14 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-12 xl:gap-16">
           {/* Left column: Value proposition & CTAs */}
-          <div className="lg:col-span-6 space-y-6 animate-civic-fade">
+          <div className="space-y-6 animate-civic-fade">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-primary-border)] bg-[var(--color-primary-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)]">
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Powered by Civic Participation</span>
             </div>
 
             <div className="space-y-4">
-              <h1 className="text-[36px] sm:text-[48px] lg:text-[54px] xl:text-[58px] font-bold tracking-tight leading-[1.08] text-[var(--color-navy)]">
+              <h1 className="max-w-2xl text-[36px] sm:text-[48px] lg:text-[54px] xl:text-[60px] font-bold tracking-tight leading-[1.08] text-[var(--color-navy)]">
                 Building a Better Solapur, One Report at a Time.
               </h1>
-              <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[var(--color-text-secondary)]">
+              <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--color-text-secondary)]">
                 Report civic issues, track municipal action and help create a
                 cleaner, safer and better-connected city through transparent
                 civic participation.
@@ -88,7 +88,7 @@ export function HeroSection() {
           </div>
 
           {/* Right column: Realistic Civic Incident Preview Panel */}
-          <div className="relative lg:col-span-6">
+          <div className="relative">
             <div
               className="pointer-events-none absolute -inset-4 -z-10 hidden sm:block rounded-3xl bg-[radial-gradient(ellipse_at_top_right,rgba(23,23,23,0.06),transparent_65%)]"
               aria-hidden="true"

@@ -40,7 +40,7 @@ export default function CitizenComplaintsPage() {
           }
         />
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+        <div className="civic-container py-8 sm:py-10 space-y-6">
           <DemoNoticeBanner
             title="Citizen Portal Foundation"
             message="This route establishes the protected citizen route-group boundary. In Phase 2, Auth.js session verification and user-scoped PostgreSQL queries will populate only the signed-in citizen's records."

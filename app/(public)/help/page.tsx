@@ -23,7 +23,7 @@ export default function HelpPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Help" }]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-12">
+      <div className="civic-container py-10 sm:py-12 space-y-12">
         {/* Reporting & Tracking Instructions */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <Card className="flex flex-col justify-between gap-4">

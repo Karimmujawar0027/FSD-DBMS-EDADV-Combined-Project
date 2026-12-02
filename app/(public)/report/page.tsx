@@ -20,7 +20,7 @@ export default function ReportPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Report an Issue" }]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="civic-container py-8 sm:py-10">
         <Suspense fallback={<LoadingState rows={4} label="Loading complaint form…" />}>
           <ReportComplaintForm />
         </Suspense>

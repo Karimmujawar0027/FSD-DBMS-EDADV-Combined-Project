@@ -37,7 +37,7 @@ const STAT_META: Record<
 export function StatsSection() {
   return (
     <section className="py-16 sm:py-20 border-b border-[var(--color-border)] bg-gradient-to-b from-[var(--color-bg-main)] to-[var(--color-bg-secondary)]/40">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <div className="civic-container space-y-8 sm:space-y-10">
         <SectionHeading
           eyebrow="Platform Snapshot (Demo Preview)"
           title="Civic Activity Overview"
@@ -53,7 +53,7 @@ export function StatsSection() {
           }
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 sm:gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 lg:gap-6">
           {DEMO_PLATFORM_STATS.map((stat) => {
             const meta = STAT_META[stat.id] ?? {
               icon: <ClipboardList className="h-5 w-5" />,

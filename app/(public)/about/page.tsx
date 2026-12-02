@@ -91,7 +91,7 @@ export default function AboutPage() {
         }
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-14">
+      <div className="civic-container py-10 sm:py-12 space-y-14">
         {/* Introduction & Mission */}
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Card padding="lg" className="lg:col-span-7 space-y-4">
