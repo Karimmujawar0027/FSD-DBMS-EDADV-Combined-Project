@@ -15,13 +15,13 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-[var(--color-primary)] text-[#FAFAFA] border border-transparent hover:bg-[var(--color-primary-hover)] shadow-[var(--shadow-xs)]",
   secondary:
-    "bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] border border-[var(--color-border)] hover:bg-[#E5E5E5]",
+    "bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] border border-[var(--color-border)] hover:bg-[var(--color-border)]",
   outline:
     "bg-[var(--color-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:bg-[var(--color-bg-secondary)] shadow-[var(--shadow-xs)]",
   ghost:
     "bg-transparent text-[var(--color-text-tertiary)] border border-transparent hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]",
   danger:
-    "bg-[#171717] text-[#FAFAFA] border border-transparent hover:bg-[#0A0A0A] shadow-[var(--shadow-xs)]",
+    "bg-[#171717] dark:bg-[#228B22] text-[#FAFAFA] border border-transparent hover:bg-[#0A0A0A] dark:hover:bg-[#166534] shadow-[var(--shadow-xs)]",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

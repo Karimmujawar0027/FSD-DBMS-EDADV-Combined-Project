@@ -5,7 +5,7 @@ import { CivicCareLogo } from "@/components/common/CivicCareLogo";
 
 export function Footer() {
   return (
-    <footer id="footer" className="border-t border-[#262626] bg-[#171717] text-[#A3A3A3]">
+    <footer id="footer" className="border-t border-[#262626] dark:border-[#26382C] bg-[#171717] dark:bg-[#111C16] text-[#A3A3A3] dark:text-[#A7B5AA]">
       <div className="civic-container py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
@@ -21,7 +21,7 @@ export function Footer() {
               </span>
               , {PLATFORM_META.region}.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-[var(--radius-md)] border border-[#262626] bg-[#262626]/70 px-3 py-1.5 text-xs font-medium text-[#D4D4D4]">
+            <div className="inline-flex items-center gap-2 rounded-[var(--radius-md)] border border-[#262626] dark:border-[#26382C] bg-[#262626]/70 dark:bg-[#16231B] px-3 py-1.5 text-xs font-medium text-[#D4D4D4] dark:text-[#F1F5F2]">
               <Building2 className="h-3.5 w-3.5 text-[#D4D4D4]" aria-hidden="true" />
               <span>Phase 1: Next.js UI/UX Foundation</span>
             </div>
@@ -95,7 +95,7 @@ export function Footer() {
         </div>
 
         {/* Academic Project Disclaimer */}
-        <div className="mt-10 rounded-[var(--radius-lg)] border border-[#262626] bg-[#262626]/60 p-4 flex items-start gap-3">
+        <div className="mt-10 rounded-[var(--radius-lg)] border border-[#262626] dark:border-[#26382C] bg-[#262626]/60 dark:bg-[#16231B] p-4 flex items-start gap-3">
           <Info
             className="mt-0.5 h-4 w-4 shrink-0 text-[#D4D4D4]"
             aria-hidden="true"
@@ -115,7 +115,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-[#262626] pt-6 text-xs text-[#737373] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-2 border-t border-[#262626] dark:border-[#26382C] pt-6 text-xs text-[#737373] dark:text-[#A7B5AA] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 CivicCare — Built by Team {PLATFORM_META.teamName}. Phase 1 Foundation.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/about" className="hover:text-[#FAFAFA] transition-colors">

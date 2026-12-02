@@ -21,16 +21,16 @@ export function CivicIssueCard({
   return (
     <article
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF]",
-        "shadow-[0_1px_3px_rgba(10,10,10,0.04)] transition-all duration-200",
-        "hover:-translate-y-0.5 hover:border-[#15803D]/40 hover:shadow-[0_12px_28px_-10px_rgba(20,83,45,0.14)]",
+        "group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E5E5] dark:border-[#26382C] bg-[#FFFFFF] dark:bg-[#16231B]",
+        "shadow-[0_1px_3px_rgba(10,10,10,0.04)] dark:shadow-[var(--shadow-sm)] transition-all duration-200",
+        "hover:-translate-y-0.5 hover:border-[#15803D]/40 dark:hover:border-[#228B22] hover:shadow-[0_12px_28px_-10px_rgba(20,83,45,0.14)]",
         className
       )}
     >
       <button
         type="button"
         onClick={() => onSelect(issue)}
-        className="relative block aspect-[3/2] w-full overflow-hidden bg-[#F5F5F5] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D] cursor-pointer"
+        className="relative block aspect-[3/2] w-full overflow-hidden bg-[#F5F5F5] dark:bg-[#111C16] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#228B22] cursor-pointer"
         aria-label={`View details for ${issue.title}`}
       >
         <Image
@@ -51,16 +51,16 @@ export function CivicIssueCard({
           <div className="flex items-center justify-between gap-2">
             <Badge
               variant="outline"
-              className="rounded-full border-[#DCFCE7] bg-[#F0FDF4] px-3 py-0.5 text-[11px] font-semibold text-[#15803D]"
+              className="rounded-full border-[#DCFCE7] dark:border-[#26382C] bg-[#F0FDF4] dark:bg-[#111C16] px-3 py-0.5 text-[11px] font-semibold text-[#15803D] dark:text-[#4ADE80]"
             >
               {issue.category}
             </Badge>
-            <span className="font-mono text-[11px] text-[#737373] uppercase">
+            <span className="font-mono text-[11px] text-[#737373] dark:text-[#A7B5AA] uppercase">
               {issue.id}
             </span>
           </div>
 
-          <h2 className="text-lg font-semibold tracking-tight text-[#171717] transition-colors group-hover:text-[#14532D]">
+          <h2 className="text-lg font-semibold tracking-tight text-[#171717] dark:text-[#F1F5F2] transition-colors group-hover:text-[#14532D] dark:group-hover:text-[#4ADE80]">
             <button
               type="button"
               onClick={() => onSelect(issue)}
@@ -70,21 +70,21 @@ export function CivicIssueCard({
             </button>
           </h2>
 
-          <p className="text-sm leading-relaxed text-[#525252]">
+          <p className="text-sm leading-relaxed text-[#525252] dark:text-[#A7B5AA]">
             {issue.description}
           </p>
         </div>
 
-        <div className="border-t border-[#F0F0F0] pt-4">
+        <div className="border-t border-[#F0F0F0] dark:border-[#26382C] pt-4">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => onSelect(issue)}
-            className="w-full justify-between border-[#E5E5E5] bg-[#FFFFFF] text-[#171717] hover:border-[#15803D] hover:bg-[#F0FDF4] hover:text-[#14532D]"
+            className="w-full justify-between border-[#E5E5E5] dark:border-[#26382C] bg-[#FFFFFF] dark:bg-[#111C16] text-[#171717] dark:text-[#F1F5F2] hover:border-[#228B22] hover:bg-[#F0FDF4] dark:hover:bg-[#1B2C21] hover:text-[#14532D] dark:hover:text-[#4ADE80]"
           >
             <span>View Details</span>
-            <ArrowUpRight className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-[#15803D] dark:text-[#4ADE80]" aria-hidden="true" />
           </Button>
         </div>
       </div>

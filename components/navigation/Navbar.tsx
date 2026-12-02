@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, LogIn, Menu, X } from "lucide-react";
 import { PRIMARY_NAV_ITEMS } from "@/lib/constants";
 import { CivicCareLogo } from "@/components/common/CivicCareLogo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -115,8 +116,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 w-full border-b transition-all duration-200",
         scrolled
-          ? "border-[#E5E5E5] bg-[#FFFFFF]/95 backdrop-blur-md shadow-[var(--shadow-xs)]"
-          : "border-[#E5E5E5] bg-[#FFFFFF]"
+          ? "border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md shadow-[var(--shadow-xs)]"
+          : "border-[var(--color-border)] bg-[var(--color-surface)]"
       )}
     >
       <div className="civic-container flex h-16 sm:h-[72px] items-center justify-between gap-4">
@@ -153,14 +154,14 @@ export function Navbar() {
                 className={cn(
                   "relative rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap",
                   active
-                    ? "bg-[#EDEDED] text-[#171717] font-semibold"
-                    : "text-[#737373] hover:bg-[#F5F5F5] hover:text-[#171717]"
+                    ? "bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] font-semibold"
+                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)]"
                 )}
               >
                 <span>{item.label}</span>
                 {active ? (
                   <span
-                    className="absolute inset-x-3 -bottom-[1px] h-0.5 rounded-full bg-[#171717]"
+                    className="absolute inset-x-3 -bottom-[1px] h-0.5 rounded-full bg-[var(--color-primary)]"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -171,6 +172,7 @@ export function Navbar() {
 
         {/* Right actions */}
         <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <ThemeToggle />
           <Link
             href="/login"
             className={buttonVariants({ variant: "ghost", size: "sm" })}
@@ -189,6 +191,7 @@ export function Navbar() {
 
         {/* Mobile menu trigger */}
         <div className="flex lg:hidden items-center gap-2">
+          <ThemeToggle />
           <Link
             href="/report"
             className={cn(
@@ -213,12 +216,12 @@ export function Navbar() {
 
       {/* Homepage Section Quick-Scroll Navigation (only on /) */}
       {isHomePage ? (
-        <div className="border-t border-[#F0F0F0] bg-[#FAFAFA]/90">
+        <div className="border-t border-[var(--color-border)] bg-[var(--color-bg-secondary)]/85">
           <nav
             aria-label="Homepage sections"
             className="civic-container flex items-center gap-1.5 overflow-x-auto py-1.5 no-scrollbar"
           >
-            <span className="hidden sm:inline-block shrink-0 pr-2 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+            <span className="hidden sm:inline-block shrink-0 pr-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
               Sections
             </span>
             {HOMEPAGE_SECTION_LINKS.map((section) => (
@@ -226,7 +229,7 @@ export function Navbar() {
                 key={section.href}
                 href={section.href}
                 onClick={(event) => handleSectionAnchorClick(event, section.href)}
-                className="shrink-0 rounded-full border border-transparent px-3 py-1 text-xs font-medium text-[#525252] transition-colors hover:border-[#E5E5E5] hover:bg-[#FFFFFF] hover:text-[#171717]"
+                className="shrink-0 rounded-full border border-transparent px-3 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-border)] hover:bg-[var(--color-surface)] hover:text-[var(--color-text-primary)]"
               >
                 {section.label}
               </a>

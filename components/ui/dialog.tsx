@@ -53,7 +53,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-[min(94vw,46rem)] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 text-[#171717] shadow-2xl transition duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+          "fixed top-1/2 left-1/2 z-50 grid w-[min(94vw,46rem)] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-2xl border border-[#E5E5E5] dark:border-[#26382C] bg-[#FFFFFF] dark:bg-[#16231B] p-6 text-[#171717] dark:text-[#F1F5F2] shadow-2xl transition duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
           className
         )}
         {...props}
@@ -66,7 +66,7 @@ function DialogContent({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="absolute top-4 right-4 rounded-full text-[#525252] hover:bg-[#F5F5F5] hover:text-[#171717]"
+                className="absolute top-4 right-4 rounded-full text-[#525252] dark:text-[#A7B5AA] hover:bg-[#F5F5F5] dark:hover:bg-[#111C16] hover:text-[#171717] dark:hover:text-[#F1F5F2]"
               />
             }
           >
@@ -107,7 +107,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "text-xl font-semibold tracking-tight text-[#171717]",
+        "text-xl font-semibold tracking-tight text-[#171717] dark:text-[#F1F5F2]",
         className
       )}
       {...props}
@@ -122,7 +122,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-sm leading-relaxed text-[#525252]", className)}
+      className={cn("text-sm leading-relaxed text-[#525252] dark:text-[#A7B5AA]", className)}
       {...props}
     />
   )

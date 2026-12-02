@@ -98,7 +98,7 @@ export function HeroSection() {
             />
             <Card
               padding="none"
-              className="overflow-hidden border-[#D4D4D4] border-t-2 border-t-[#171717] bg-[#FFFFFF] shadow-[0_18px_40px_-14px_rgba(10,10,10,0.10),0_4px_12px_-4px_rgba(10,10,10,0.04)] transition-all duration-200 hover:shadow-[0_22px_48px_-14px_rgba(10,10,10,0.14),0_6px_16px_-4px_rgba(10,10,10,0.06)]"
+              className="overflow-hidden border-[#D4D4D4] dark:border-[#26382C] border-t-2 border-t-[#171717] dark:border-t-[#228B22] bg-[#FFFFFF] dark:bg-[#16231B] shadow-[0_18px_40px_-14px_rgba(10,10,10,0.10),0_4px_12px_-4px_rgba(10,10,10,0.04)] dark:shadow-[var(--shadow-md)] transition-all duration-200 hover:shadow-[0_22px_48px_-14px_rgba(10,10,10,0.14),0_6px_16px_-4px_rgba(10,10,10,0.06)]"
             >
               {/* Panel Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] bg-[var(--color-bg-secondary)]/65 px-5 py-3.5">
@@ -192,10 +192,10 @@ export function HeroSection() {
                         <span
                           className={
                             stage.completed
-                              ? "h-2 w-2 shrink-0 rounded-full bg-[#262626]"
+                              ? "h-2 w-2 shrink-0 rounded-full bg-[var(--color-primary)]"
                               : stage.active
-                                ? "h-2 w-2 shrink-0 rounded-full bg-[#171717] ring-3 ring-[#E5E5E5]"
-                                : "h-2 w-2 shrink-0 rounded-full bg-[#D4D4D4]"
+                                ? "h-2 w-2 shrink-0 rounded-full bg-[var(--color-navy)] ring-3 ring-[var(--color-border)]"
+                                : "h-2 w-2 shrink-0 rounded-full bg-[var(--color-border-strong)]"
                           }
                           aria-hidden="true"
                         />
@@ -226,25 +226,25 @@ export function HeroSection() {
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                       >
-                        <rect width="80" height="56" fill="#F5F5F5" />
+                        <rect width="80" height="56" className="fill-[#F5F5F5] dark:fill-[#111C16]" />
                         <path
                           d="M0 18H80M0 38H80M24 0V56M56 0V56"
-                          stroke="#D4D4D4"
+                          className="stroke-[#D4D4D4] dark:stroke-[#26382C]"
                           strokeWidth="1.5"
                         />
                         <path
                           d="M0 28L80 22"
-                          stroke="#737373"
+                          className="stroke-[#737373] dark:stroke-[#A7B5AA]"
                           strokeWidth="2.5"
                         />
                         <circle
                           cx="40"
                           cy="25"
                           r="8"
-                          fill="#171717"
-                          fillOpacity="0.14"
+                          className="fill-[#171717] dark:fill-[#4ADE80]"
+                          fillOpacity="0.18"
                         />
-                        <circle cx="40" cy="25" r="4" fill="#171717" />
+                        <circle cx="40" cy="25" r="4" className="fill-[#171717] dark:fill-[#4ADE80]" />
                       </svg>
                     </div>
                     <div className="min-w-0 space-y-0.5">

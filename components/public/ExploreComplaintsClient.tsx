@@ -245,7 +245,7 @@ export function ExploreComplaintsClient({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-3 py-1.5 text-xs font-semibold transition-colors",
                 viewMode === "list"
-                  ? "bg-[var(--color-navy)] text-[#FAFAFA]"
+                  ? "bg-[var(--color-primary)] text-[#FFFFFF]"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-navy)]"
               )}
             >
@@ -259,7 +259,7 @@ export function ExploreComplaintsClient({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-3 py-1.5 text-xs font-semibold transition-colors",
                 viewMode === "map"
-                  ? "bg-[var(--color-navy)] text-[#FAFAFA]"
+                  ? "bg-[var(--color-primary)] text-[#FFFFFF]"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-navy)]"
               )}
             >
