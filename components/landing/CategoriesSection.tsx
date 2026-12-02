@@ -32,7 +32,7 @@ export function CategoriesSection() {
                     className="h-14 w-14 shrink-0 rounded-[var(--radius-lg)]"
                   />
                   <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-main)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)]">
-                    <Clock className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                    <Clock className="h-3 w-3 text-[#A3A3A3]" aria-hidden="true" />
                     <span>Target SLA: {category.slaHours}h</span>
                   </span>
                 </div>

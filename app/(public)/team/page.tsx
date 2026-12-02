@@ -80,7 +80,7 @@ export default function TeamPage() {
                     {member.role}
                   </p>
                   <p className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)]">
-                    <Layers className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                    <Layers className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
                     <span>{member.focusArea}</span>
                   </p>
                 </div>

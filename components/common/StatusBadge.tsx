@@ -16,23 +16,19 @@ const STATUS_STYLES: Record<
   { classes: string; Icon: typeof Clock }
 > = {
   submitted: {
-    classes:
-      "bg-slate-100/90 text-slate-700 border-slate-200/90",
+    classes: "bg-[#F5F5F5] text-[#404040] border-[#E5E5E5]",
     Icon: FileCheck2,
   },
   under_review: {
-    classes:
-      "bg-[var(--color-warning-bg)] text-amber-800 border-[var(--color-warning-border)]",
+    classes: "bg-[#EDEDED] text-[#171717] border-[#D4D4D4]",
     Icon: Eye,
   },
   in_progress: {
-    classes:
-      "bg-[var(--color-primary-soft)] text-[var(--color-primary)] border-[var(--color-primary-border)]",
+    classes: "bg-[#262626] text-[#FAFAFA] border-[#262626]",
     Icon: Clock,
   },
   resolved: {
-    classes:
-      "bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]",
+    classes: "bg-[#FFFFFF] text-[#171717] border-[#A3A3A3]",
     Icon: CheckCircle2,
   },
 };
@@ -50,7 +46,7 @@ export function StatusBadge({
     <Badge
       variant="outline"
       className={cn(
-        "h-auto gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold leading-none whitespace-nowrap shadow-[0_1px_1px_rgba(16,24,40,0.03)]",
+        "h-auto gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold leading-none whitespace-nowrap shadow-[0_1px_1px_rgba(10,10,10,0.03)]",
         classes,
         className
       )}
@@ -66,21 +62,19 @@ const SEVERITY_STYLES: Record<
   { classes: string; Icon: typeof AlertTriangle | null }
 > = {
   low: {
-    classes: "bg-slate-100/90 text-slate-600 border-slate-200/90",
+    classes: "bg-[#F5F5F5] text-[#737373] border-[#E5E5E5]",
     Icon: null,
   },
   medium: {
-    classes: "bg-sky-50 text-sky-700 border-sky-200/90",
+    classes: "bg-[#EDEDED] text-[#404040] border-[#D4D4D4]",
     Icon: null,
   },
   high: {
-    classes:
-      "bg-[var(--color-warning-bg)] text-amber-800 border-[var(--color-warning-border)]",
+    classes: "bg-[#E5E5E5] text-[#171717] border-[#A3A3A3]",
     Icon: AlertTriangle,
   },
   critical: {
-    classes:
-      "bg-[var(--color-danger-bg)] text-[var(--color-danger)] border-[var(--color-danger-border)]",
+    classes: "bg-[#171717] text-[#FAFAFA] border-[#171717]",
     Icon: Flame,
   },
 };
@@ -98,7 +92,7 @@ export function SeverityBadge({
     <Badge
       variant="outline"
       className={cn(
-        "h-auto gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-[11px] font-semibold leading-none whitespace-nowrap shadow-[0_1px_1px_rgba(16,24,40,0.03)]",
+        "h-auto gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-[11px] font-semibold leading-none whitespace-nowrap shadow-[0_1px_1px_rgba(10,10,10,0.03)]",
         classes,
         className
       )}

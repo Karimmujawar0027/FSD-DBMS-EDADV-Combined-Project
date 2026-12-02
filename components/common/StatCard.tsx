@@ -7,18 +7,15 @@ import { cn } from "@/lib/utils";
 export type StatCardAccent = "primary" | "success" | "warning";
 
 const ACCENT_ICON_STYLES: Record<StatCardAccent, string> = {
-  primary:
-    "border-[var(--color-primary-border)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]",
-  success:
-    "border-[var(--color-success-border)] bg-[var(--color-success-bg)] text-[var(--color-success)]",
-  warning:
-    "border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] text-[var(--color-warning)]",
+  primary: "border-[#D4D4D4] bg-[#F5F5F5] text-[#171717]",
+  success: "border-[#262626] bg-[#262626] text-[#FAFAFA]",
+  warning: "border-[#D4D4D4] bg-[#EDEDED] text-[#262626]",
 };
 
 const ACCENT_TOP_BAR: Record<StatCardAccent, string> = {
-  primary: "border-t-[var(--color-primary)]/80",
-  success: "border-t-[var(--color-success)]/80",
-  warning: "border-t-[var(--color-warning)]/80",
+  primary: "border-t-[#262626]",
+  success: "border-t-[#171717]",
+  warning: "border-t-[#525252]",
 };
 
 export interface StatCardProps {
@@ -46,9 +43,9 @@ export function StatCard({
     <Card
       padding="none"
       className={cn(
-        "group flex flex-col justify-between overflow-hidden border-t-2 border-[var(--color-border)] bg-[var(--color-surface)]",
-        "shadow-[0_1px_2px_rgba(16,24,40,0.04),0_4px_12px_-4px_rgba(16,24,40,0.05)]",
-        "transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--color-border-strong)] hover:shadow-[0_12px_24px_-8px_rgba(16,24,40,0.10),0_4px_8px_-4px_rgba(29,78,216,0.08)]",
+        "group flex flex-col justify-between overflow-hidden border border-[#E5E5E5] border-t-2 bg-[#FFFFFF]",
+        "shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_12px_-4px_rgba(10,10,10,0.04)]",
+        "transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#D4D4D4] hover:shadow-[0_12px_24px_-8px_rgba(10,10,10,0.09),0_4px_8px_-4px_rgba(10,10,10,0.04)]",
         ACCENT_TOP_BAR[accent],
         className
       )}
@@ -56,10 +53,10 @@ export function StatCard({
       <div className="p-5 sm:p-6 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1.5 min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-secondary)]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
               {label}
             </p>
-            <p className="text-3xl sm:text-[34px] font-bold tracking-tight leading-none text-[var(--color-navy)] tabular-nums">
+            <p className="text-3xl sm:text-[34px] font-bold tracking-tight leading-none text-[#171717] tabular-nums">
               {value}
             </p>
           </div>
@@ -83,11 +80,11 @@ export function StatCard({
               className={cn(
                 "h-auto gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none whitespace-nowrap",
                 trendPositive === true &&
-                  "border-[var(--color-success-border)] bg-[var(--color-success-bg)] text-[var(--color-success)]",
+                  "border-[#D4D4D4] bg-[#F5F5F5] text-[#171717]",
                 trendPositive === false &&
-                  "border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] text-amber-800",
+                  "border-[#D4D4D4] bg-[#EDEDED] text-[#404040]",
                 trendPositive === undefined &&
-                  "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-tertiary)]"
+                  "border-[#E5E5E5] bg-[#F5F5F5] text-[#737373]"
               )}
             >
               {trendPositive === true ? (
@@ -102,7 +99,7 @@ export function StatCard({
       </div>
 
       {helperText ? (
-        <div className="border-t border-[var(--color-border)]/80 bg-[var(--color-bg-main)]/75 px-5 sm:px-6 py-3 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+        <div className="border-t border-[#E5E5E5] bg-[#F5F5F5]/80 px-5 sm:px-6 py-3 text-xs leading-relaxed text-[#737373]">
           {helperText}
         </div>
       ) : null}

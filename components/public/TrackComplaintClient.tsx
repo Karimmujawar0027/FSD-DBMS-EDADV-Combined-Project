@@ -237,9 +237,9 @@ function TrackComplaintInner({ initialRef }: { initialRef: string }) {
                       className={cn(
                         "absolute -left-[24px] top-1 flex h-6 w-6 items-center justify-center rounded-full border text-xs font-bold",
                         step.completed
-                          ? "border-[var(--color-success)] bg-[var(--color-success)] text-white"
+                          ? "border-[#262626] bg-[#262626] text-[#FAFAFA]"
                           : step.active
-                            ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white ring-4 ring-[var(--color-primary-soft)]"
+                            ? "border-[#171717] bg-[#171717] text-[#FAFAFA] ring-4 ring-[#E5E5E5]"
                             : "border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-text-secondary)]"
                       )}
                       aria-hidden="true"
@@ -298,15 +298,15 @@ function TrackComplaintInner({ initialRef }: { initialRef: string }) {
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <rect width="320" height="140" fill="#F1F5F9" />
+                  <rect width="320" height="140" fill="#F5F5F5" />
                   <path
                     d="M0 40H320M0 95H320M75 0V140M175 0V140M255 0V140"
-                    stroke="#CBD5E1"
+                    stroke="#D4D4D4"
                     strokeWidth="2"
                   />
-                  <path d="M0 72L320 56" stroke="#94A3B8" strokeWidth="4" />
-                  <circle cx="175" cy="64" r="18" fill="#1D4ED8" fillOpacity="0.16" />
-                  <circle cx="175" cy="64" r="7" fill="#1D4ED8" />
+                  <path d="M0 72L320 56" stroke="#737373" strokeWidth="4" />
+                  <circle cx="175" cy="64" r="18" fill="#171717" fillOpacity="0.14" />
+                  <circle cx="175" cy="64" r="7" fill="#171717" />
                 </svg>
               </div>
 

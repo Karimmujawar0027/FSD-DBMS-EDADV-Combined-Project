@@ -37,7 +37,7 @@ export function HowItWorksSection() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-primary-border)] bg-[var(--color-surface)] text-[var(--color-primary)] shadow-[var(--shadow-xs)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-xs font-bold tracking-wider text-slate-400">
+                  <span className="font-mono text-xs font-bold tracking-wider text-[#A3A3A3]">
                     STEP {item.step}
                   </span>
                 </div>

@@ -90,12 +90,12 @@ export function HeroSection() {
           {/* Right column: Realistic Civic Incident Preview Panel */}
           <div className="relative lg:col-span-6">
             <div
-              className="pointer-events-none absolute -inset-4 -z-10 hidden sm:block rounded-3xl bg-[radial-gradient(ellipse_at_top_right,rgba(29,78,216,0.10),transparent_65%)]"
+              className="pointer-events-none absolute -inset-4 -z-10 hidden sm:block rounded-3xl bg-[radial-gradient(ellipse_at_top_right,rgba(23,23,23,0.06),transparent_65%)]"
               aria-hidden="true"
             />
             <Card
               padding="none"
-              className="overflow-hidden border-[var(--color-border-strong)]/80 border-t-2 border-t-[var(--color-primary)] bg-[var(--color-surface)] shadow-[0_18px_40px_-14px_rgba(16,24,40,0.12),0_4px_12px_-4px_rgba(16,24,40,0.05)] transition-all duration-200 hover:shadow-[0_22px_48px_-14px_rgba(29,78,216,0.16),0_6px_16px_-4px_rgba(16,24,40,0.06)]"
+              className="overflow-hidden border-[#D4D4D4] border-t-2 border-t-[#171717] bg-[#FFFFFF] shadow-[0_18px_40px_-14px_rgba(10,10,10,0.10),0_4px_12px_-4px_rgba(10,10,10,0.04)] transition-all duration-200 hover:shadow-[0_22px_48px_-14px_rgba(10,10,10,0.14),0_6px_16px_-4px_rgba(10,10,10,0.06)]"
             >
               {/* Panel Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] bg-[var(--color-bg-secondary)]/65 px-5 py-3.5">
@@ -148,11 +148,11 @@ export function HeroSection() {
                   </h2>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--color-text-secondary)]">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      <MapPin className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
                       <span>{previewComplaint.wardName}</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 tabular-nums">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      <Calendar className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
                       <span>Submitted {formatCivicDate(previewComplaint.submittedAt)}</span>
                     </span>
                   </div>
@@ -189,10 +189,10 @@ export function HeroSection() {
                         <span
                           className={
                             stage.completed
-                              ? "h-2 w-2 shrink-0 rounded-full bg-[var(--color-success)]"
+                              ? "h-2 w-2 shrink-0 rounded-full bg-[#262626]"
                               : stage.active
-                                ? "h-2 w-2 shrink-0 rounded-full bg-[var(--color-primary)] ring-3 ring-[var(--color-primary-soft)]"
-                                : "h-2 w-2 shrink-0 rounded-full bg-slate-300"
+                                ? "h-2 w-2 shrink-0 rounded-full bg-[#171717] ring-3 ring-[#E5E5E5]"
+                                : "h-2 w-2 shrink-0 rounded-full bg-[#D4D4D4]"
                           }
                           aria-hidden="true"
                         />
@@ -223,24 +223,25 @@ export function HeroSection() {
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                       >
+                        <rect width="80" height="56" fill="#F5F5F5" />
                         <path
                           d="M0 18H80M0 38H80M24 0V56M56 0V56"
-                          stroke="#CBD5E1"
+                          stroke="#D4D4D4"
                           strokeWidth="1.5"
                         />
                         <path
                           d="M0 28L80 22"
-                          stroke="#94A3B8"
+                          stroke="#737373"
                           strokeWidth="2.5"
                         />
                         <circle
                           cx="40"
                           cy="25"
                           r="8"
-                          fill="#1D4ED8"
-                          fillOpacity="0.18"
+                          fill="#171717"
+                          fillOpacity="0.14"
                         />
-                        <circle cx="40" cy="25" r="4" fill="#1D4ED8" />
+                        <circle cx="40" cy="25" r="4" fill="#171717" />
                       </svg>
                     </div>
                     <div className="min-w-0 space-y-0.5">

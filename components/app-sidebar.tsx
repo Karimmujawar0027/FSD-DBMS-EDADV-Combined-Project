@@ -1,204 +1,169 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
+import {
+  BarChart3Icon,
+  Building2Icon,
+  ClipboardListIcon,
+  CompassIcon,
+  DropletsIcon,
+  FilePlus2Icon,
+  LayoutDashboardIcon,
+  SearchCheckIcon,
+  Settings2Icon,
+  ShieldAlertIcon,
+} from "lucide-react"
 
-import { NavDocuments } from "@/components/nav-documents"
+import { PLATFORM_META } from "@/lib/constants"
 import { NavMain } from "@/components/nav-main"
-import { NavSecondary } from "@/components/nav-secondary"
+import { NavProjects } from "@/components/nav-projects"
 import { NavUser } from "@/components/nav-user"
+import { TeamSwitcher } from "@/components/team-switcher"
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
+  SidebarRail,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, ListIcon, ChartBarIcon, FolderIcon, UsersIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, DatabaseIcon, FileChartColumnIcon, FileIcon, CommandIcon } from "lucide-react"
 
-const data = {
+const CIVIC_SIDEBAR_DATA = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    name: "CivicCare Desk",
+    email: "Solapur Municipal Console",
+    initials: "CC",
   },
+  teams: [
+    {
+      name: `${PLATFORM_META.name} Portal`,
+      logo: (
+        <Image
+          src="/images/civiccare-logo.svg"
+          alt="CivicCare Logo"
+          width={20}
+          height={20}
+          className="h-5 w-5"
+        />
+      ),
+      plan: PLATFORM_META.municipality,
+    },
+    {
+      name: "Public Works & Roads",
+      logo: <Building2Icon className="size-4" />,
+      plan: "72h Target SLA",
+    },
+    {
+      name: "Water & Drainage",
+      logo: <DropletsIcon className="size-4" />,
+      plan: "24h–36h Target SLA",
+    },
+  ],
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
-      icon: (
-        <LayoutDashboardIcon
-        />
-      ),
+      url: "/dashboard",
+      icon: <LayoutDashboardIcon />,
+      isActive: true,
+      items: [
+        {
+          title: "Overview",
+          url: "/dashboard",
+        },
+        {
+          title: "Admin Operations",
+          url: "/admin",
+        },
+        {
+          title: "Complaint Triage",
+          url: "/admin/complaints",
+        },
+      ],
     },
     {
-      title: "Lifecycle",
-      url: "#",
-      icon: (
-        <ListIcon
-        />
-      ),
+      title: "Explore Issues",
+      url: "/explore",
+      icon: <CompassIcon />,
+    },
+    {
+      title: "Track Complaints",
+      url: "/track",
+      icon: <SearchCheckIcon />,
     },
     {
       title: "Analytics",
-      url: "#",
-      icon: (
-        <ChartBarIcon
-        />
-      ),
-    },
-    {
-      title: "Projects",
-      url: "#",
-      icon: (
-        <FolderIcon
-        />
-      ),
-    },
-    {
-      title: "Team",
-      url: "#",
-      icon: (
-        <UsersIcon
-        />
-      ),
-    },
-  ],
-  navClouds: [
-    {
-      title: "Capture",
-      icon: (
-        <CameraIcon
-        />
-      ),
-      isActive: true,
-      url: "#",
+      url: "/analytics",
+      icon: <BarChart3Icon />,
       items: [
         {
-          title: "Active Proposals",
-          url: "#",
+          title: "Public Analytics",
+          url: "/analytics",
         },
         {
-          title: "Archived",
-          url: "#",
+          title: "SLA Analytics",
+          url: "/admin/analytics",
         },
       ],
     },
     {
-      title: "Proposal",
-      icon: (
-        <FileTextIcon
-        />
-      ),
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
+      title: "Report an Issue",
+      url: "/report",
+      icon: <FilePlus2Icon />,
     },
-    {
-      title: "Prompts",
-      icon: (
-        <FileTextIcon
-        />
-      ),
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  navSecondary: [
     {
       title: "Settings",
-      url: "#",
-      icon: (
-        <Settings2Icon
-        />
-      ),
-    },
-    {
-      title: "Get Help",
-      url: "#",
-      icon: (
-        <CircleHelpIcon
-        />
-      ),
-    },
-    {
-      title: "Search",
-      url: "#",
-      icon: (
-        <SearchIcon
-        />
-      ),
+      url: "/citizen/profile",
+      icon: <Settings2Icon />,
     },
   ],
-  documents: [
+  projects: [
     {
-      name: "Data Library",
-      url: "#",
-      icon: (
-        <DatabaseIcon
-        />
-      ),
+      name: "Dashboard Home",
+      url: "/dashboard",
+      icon: <LayoutDashboardIcon />,
     },
     {
-      name: "Reports",
-      url: "#",
-      icon: (
-        <FileChartColumnIcon
-        />
-      ),
+      name: "Complaint Triage",
+      url: "/admin/complaints",
+      icon: <ClipboardListIcon />,
     },
     {
-      name: "Word Assistant",
-      url: "#",
-      icon: (
-        <FileIcon
-        />
-      ),
+      name: "SLA Analytics",
+      url: "/admin/analytics",
+      icon: <BarChart3Icon />,
     },
   ],
 }
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="offcanvas" {...props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
-              render={<a href="#" />}
-            >
-              <CommandIcon className="size-5!" />
-              <span className="text-base font-semibold">Acme Inc.</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+    <Sidebar collapsible="icon" {...props}>
+      <SidebarHeader className="border-b border-[var(--color-border)]/70">
+        <TeamSwitcher teams={CIVIC_SIDEBAR_DATA.teams} />
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavDocuments items={data.documents} />
-        <NavSecondary items={data.navSecondary} className="mt-auto" />
+        <NavMain items={CIVIC_SIDEBAR_DATA.navMain} />
+        <NavProjects projects={CIVIC_SIDEBAR_DATA.projects} />
+
+        <div className="mt-auto px-3 pb-2 group-data-[collapsible=icon]:hidden">
+          <div className="rounded-[var(--radius-md)] border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-3 text-[11px] leading-relaxed text-[var(--color-navy)]">
+            <p className="flex items-center gap-1.5 font-semibold">
+              <ShieldAlertIcon
+                className="h-3.5 w-3.5 shrink-0 text-[var(--color-warning)]"
+                aria-hidden="true"
+              />
+              <span>RBAC Pending Phase 2</span>
+            </p>
+            <p className="mt-1 text-[var(--color-text-secondary)]">
+              Role-based admin authorization activates in Phase 2.
+            </p>
+          </div>
+        </div>
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser user={data.user} />
+      <SidebarFooter className="border-t border-[var(--color-border)]/70">
+        <NavUser user={CIVIC_SIDEBAR_DATA.user} />
       </SidebarFooter>
+      <SidebarRail />
     </Sidebar>
   )
 }

@@ -41,7 +41,7 @@ export function PageHeader({
               {breadcrumbs.map((crumb, index) => (
                 <li key={crumb.label} className="inline-flex items-center gap-1.5">
                   {index > 0 ? (
-                    <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                    <ChevronRight className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
                   ) : null}
                   {crumb.href ? (
                     <Link

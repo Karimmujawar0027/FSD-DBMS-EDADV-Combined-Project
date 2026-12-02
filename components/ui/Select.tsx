@@ -96,9 +96,9 @@ export function Select({
           className={cn(
             "h-auto w-full min-h-[44px] rounded-[var(--radius-md)] border bg-[var(--color-surface)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--color-text-primary)] transition-colors",
             "border-[var(--color-border-strong)] focus-visible:border-[var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/15",
-            "data-placeholder:text-slate-400",
+            "data-placeholder:text-[var(--color-text-muted)]",
             error &&
-              "border-[var(--color-danger)] bg-[var(--color-danger-bg)]/40 focus-visible:border-[var(--color-danger)] focus-visible:ring-[var(--color-danger)]/15",
+              "border-[var(--color-danger)] bg-[var(--color-danger-bg)] focus-visible:border-[var(--color-danger)] focus-visible:ring-[var(--color-danger)]/20",
             className
           )}
         >

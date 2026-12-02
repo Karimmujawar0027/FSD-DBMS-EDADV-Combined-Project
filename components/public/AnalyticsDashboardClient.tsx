@@ -155,22 +155,23 @@ export function AnalyticsDashboardClient() {
                   data={trendData}
                   margin={{ top: 10, right: 12, left: -12, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
                   <XAxis
                     dataKey="month"
-                    tick={{ fontSize: 12, fill: "#64748B" }}
-                    axisLine={{ stroke: "#CBD5E1" }}
+                    tick={{ fontSize: 12, fill: "#737373" }}
+                    axisLine={{ stroke: "#D4D4D4" }}
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ fontSize: 12, fill: "#64748B" }}
+                    tick={{ fontSize: 12, fill: "#737373" }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: "#FFFFFF",
-                      borderColor: "#E2E8F0",
+                      borderColor: "#E5E5E5",
+                      color: "#171717",
                       borderRadius: "8px",
                       fontSize: "12px",
                     }}
@@ -180,16 +181,18 @@ export function AnalyticsDashboardClient() {
                     type="monotone"
                     dataKey="submitted"
                     name="Submitted"
-                    stroke="#1D4ED8"
-                    fill="#DBEAFE"
+                    stroke="#262626"
+                    fill="#E5E5E5"
+                    fillOpacity={0.75}
                     strokeWidth={2}
                   />
                   <Area
                     type="monotone"
                     dataKey="resolved"
                     name="Resolved"
-                    stroke="#15803D"
-                    fill="#DCFCE7"
+                    stroke="#737373"
+                    fill="#F5F5F5"
+                    fillOpacity={0.9}
                     strokeWidth={2}
                   />
                 </AreaChart>
@@ -218,25 +221,26 @@ export function AnalyticsDashboardClient() {
                   layout="vertical"
                   margin={{ top: 4, right: 16, left: 10, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
                   <XAxis
                     type="number"
-                    tick={{ fontSize: 12, fill: "#64748B" }}
-                    axisLine={{ stroke: "#CBD5E1" }}
+                    tick={{ fontSize: 12, fill: "#737373" }}
+                    axisLine={{ stroke: "#D4D4D4" }}
                     tickLine={false}
                   />
                   <YAxis
                     type="category"
                     dataKey="category"
                     width={118}
-                    tick={{ fontSize: 11, fill: "#101828" }}
+                    tick={{ fontSize: 11, fill: "#171717" }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: "#FFFFFF",
-                      borderColor: "#E2E8F0",
+                      borderColor: "#E5E5E5",
+                      color: "#171717",
                       borderRadius: "8px",
                       fontSize: "12px",
                     }}
@@ -245,13 +249,13 @@ export function AnalyticsDashboardClient() {
                   <Bar
                     dataKey="count"
                     name="Total"
-                    fill="#1D4ED8"
+                    fill="#262626"
                     radius={[0, 4, 4, 0]}
                   />
                   <Bar
                     dataKey="resolved"
                     name="Resolved"
-                    fill="#15803D"
+                    fill="#A3A3A3"
                     radius={[0, 4, 4, 0]}
                   />
                 </BarChart>
@@ -283,25 +287,26 @@ export function AnalyticsDashboardClient() {
                 data={DEMO_WARD_DISTRIBUTION}
                 margin={{ top: 10, right: 12, left: -12, bottom: 24 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
                 <XAxis
                   dataKey="ward"
-                  tick={{ fontSize: 11, fill: "#475569" }}
+                  tick={{ fontSize: 11, fill: "#404040" }}
                   angle={-18}
                   textAnchor="end"
                   height={56}
-                  axisLine={{ stroke: "#CBD5E1" }}
+                  axisLine={{ stroke: "#D4D4D4" }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fontSize: 12, fill: "#64748B" }}
+                  tick={{ fontSize: 12, fill: "#737373" }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "#FFFFFF",
-                    borderColor: "#E2E8F0",
+                    borderColor: "#E5E5E5",
+                    color: "#171717",
                     borderRadius: "8px",
                     fontSize: "12px",
                   }}
@@ -311,14 +316,14 @@ export function AnalyticsDashboardClient() {
                   dataKey="resolved"
                   name="Resolved"
                   stackId="ward"
-                  fill="#15803D"
+                  fill="#262626"
                   radius={[0, 0, 0, 0]}
                 />
                 <Bar
                   dataKey="pending"
                   name="Active / Pending"
                   stackId="ward"
-                  fill="#D97706"
+                  fill="#D4D4D4"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>

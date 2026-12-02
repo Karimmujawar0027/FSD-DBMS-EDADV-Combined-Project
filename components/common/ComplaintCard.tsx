@@ -44,7 +44,7 @@ export function ComplaintCard({
             <span className="text-xs font-medium text-[var(--color-primary)]">
               {complaint.categoryLabel}
             </span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-[#D4D4D4]" aria-hidden="true">
               •
             </span>
             <SeverityBadge severity={complaint.severity} />
@@ -66,11 +66,11 @@ export function ComplaintCard({
       <div className="space-y-3 pt-3 border-t border-[var(--color-border)]">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs text-[var(--color-text-secondary)]">
           <span className="inline-flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#A3A3A3]" aria-hidden="true" />
             <span>{complaint.wardName}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 tabular-nums">
-            <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-[#A3A3A3]" aria-hidden="true" />
             <span>{formatCivicDate(complaint.submittedAt)}</span>
           </span>
         </div>
@@ -95,7 +95,7 @@ export function ComplaintCard({
             </button>
           ) : (
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-secondary)] tabular-nums">
-              <ThumbsUp className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              <ThumbsUp className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
               <span>{displayUpvotes} citizen supports</span>
             </span>
           )}

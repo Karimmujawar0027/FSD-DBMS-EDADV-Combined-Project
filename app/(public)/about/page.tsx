@@ -117,20 +117,20 @@ export default function AboutPage() {
 
           <Card
             padding="lg"
-            className="lg:col-span-5 bg-[var(--color-navy)] text-white border-slate-800 space-y-4 flex flex-col justify-between"
+            className="lg:col-span-5 bg-[#171717] text-[#FAFAFA] border-[#262626] space-y-4 flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-blue-500/20 text-blue-300">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[#404040] bg-[#262626] text-[#FAFAFA]">
                 <Target className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="text-xl font-bold text-white">Project Mission</h2>
-              <p className="text-sm leading-relaxed text-slate-300">
+              <h2 className="text-xl font-bold text-[#FAFAFA]">Project Mission</h2>
+              <p className="text-sm leading-relaxed text-[#D4D4D4]">
                 To empower every resident of Solapur with a transparent, effortless
                 way to report civic issues, monitor municipal turnaround times, and
                 participate in measurable neighborhood improvement.
               </p>
             </div>
-            <div className="border-t border-slate-800 pt-4 text-xs text-slate-400">
+            <div className="border-t border-[#262626] pt-4 text-xs text-[#A3A3A3]">
               Target Organization: {PLATFORM_META.municipality} • Academic Prototype
             </div>
           </Card>
