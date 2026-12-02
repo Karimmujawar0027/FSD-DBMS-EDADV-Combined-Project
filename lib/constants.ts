@@ -20,6 +20,7 @@ export const PLATFORM_META = {
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Explore Issues", href: "/explore" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Live Map", href: "/map" },
   { label: "Track Complaint", href: "/track" },
   { label: "Analytics", href: "/analytics" },
@@ -203,6 +204,7 @@ export const FOOTER_LINKS = {
   quickLinks: [
     { label: "Home", href: "/" },
     { label: "Explore Issues", href: "/explore" },
+    { label: "Civic Issue Gallery", href: "/gallery" },
     { label: "Live Civic Map", href: "/map" },
     { label: "Report an Issue", href: "/report" },
     { label: "Track Complaint", href: "/track" },

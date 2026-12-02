@@ -3,12 +3,17 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { ISSUE_CATEGORIES } from "@/lib/constants";
 import { Card } from "@/components/ui/Card";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { SectionHeading } from "@/components/common/SectionHeading";
 
 export function CategoriesSection() {
   return (
-    <section className="py-16 sm:py-20 border-b border-[var(--color-border)] bg-[var(--color-bg-main)]">
-      <div className="civic-container space-y-10">
+    <section
+      id="categories"
+      className="py-16 sm:py-20 border-b border-[var(--color-border)] bg-[var(--color-bg-main)]"
+    >
+      <ScrollReveal>
+        <div className="civic-container space-y-10">
         <SectionHeading
           eyebrow="Department Taxonomy"
           title="Civic Issue Categories"
@@ -62,7 +67,8 @@ export function CategoriesSection() {
             </Card>
           ))}
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }

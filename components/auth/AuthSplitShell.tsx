@@ -87,7 +87,7 @@ export function AuthSplitShell({
           </Link>
 
           <Link href="/" aria-label="CivicCare Home" className="inline-flex items-center lg:hidden group">
-            <CivicCareLogo variant="compact" surface="light" size={28} />
+            <CivicCareLogo variant="compact" surface="auto" size={28} />
           </Link>
         </div>
 

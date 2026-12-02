@@ -48,7 +48,7 @@ export function TeamSwitcher({
               />
             }
           >
-            <div className="flex aspect-square size-8 items-center justify-center rounded-lg border border-[#DCFCE7] bg-[#F0FDF4] text-[#15803D]">
+            <div className="flex aspect-square size-8 items-center justify-center rounded-lg border border-[#DCFCE7] bg-[#F0FDF4] text-[#228B22] dark:border-[#14532D] dark:bg-[#14532D]/35 dark:text-[#DCFCE7]">
               {activeTeam.logo}
             </div>
             <div className="grid flex-1 text-left text-sm leading-tight">

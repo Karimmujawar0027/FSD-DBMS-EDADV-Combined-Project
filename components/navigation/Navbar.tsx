@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, LogIn, Menu, X } from "lucide-react";
@@ -9,11 +14,57 @@ import { CivicCareLogo } from "@/components/common/CivicCareLogo";
 import { buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
+const HOMEPAGE_SECTION_LINKS = [
+  { label: "Overview", href: "#hero" },
+  { label: "Activity", href: "#stats" },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Categories", href: "#categories" },
+  { label: "Recent Reports", href: "#recent-complaints" },
+  { label: "Get Started", href: "#get-started" },
+] as const;
+
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const drawerRef = useRef<HTMLDialogElement>(null);
+
+  const isHomePage = pathname === "/" || pathname === "";
+
+  const scrollToSection = (hashHref: string) => {
+    const targetId = hashHref.replace(/^#/, "");
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+
+    if (window.location.hash !== `#${targetId}`) {
+      window.history.replaceState(null, "", `#${targetId}`);
+    }
+  };
+
+  const handleSectionAnchorClick = (
+    event: ReactMouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (!href.startsWith("#")) return;
+    event.preventDefault();
+
+    if (drawerOpen) {
+      setDrawerOpen(false);
+      window.requestAnimationFrame(() => scrollToSection(href));
+      return;
+    }
+
+    scrollToSection(href);
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -73,6 +124,12 @@ export function Navbar() {
         <Link
           href="/"
           aria-label="CivicCare Home"
+          onClick={(event) => {
+            if (isHomePage) {
+              event.preventDefault();
+              scrollToSection("#hero");
+            }
+          }}
           className="flex items-center shrink-0 group focus-visible:rounded-[var(--radius-md)]"
         >
           <CivicCareLogo variant="full" size={34} />
@@ -87,6 +144,12 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
+                onClick={(event) => {
+                  if (isHomePage && item.href === "/") {
+                    event.preventDefault();
+                    scrollToSection("#hero");
+                  }
+                }}
                 className={cn(
                   "relative rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap",
                   active
@@ -148,6 +211,30 @@ export function Navbar() {
         </div>
       </div>
 
+      {/* Homepage Section Quick-Scroll Navigation (only on /) */}
+      {isHomePage ? (
+        <div className="border-t border-[#F0F0F0] bg-[#FAFAFA]/90">
+          <nav
+            aria-label="Homepage sections"
+            className="civic-container flex items-center gap-1.5 overflow-x-auto py-1.5 no-scrollbar"
+          >
+            <span className="hidden sm:inline-block shrink-0 pr-2 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+              Sections
+            </span>
+            {HOMEPAGE_SECTION_LINKS.map((section) => (
+              <a
+                key={section.href}
+                href={section.href}
+                onClick={(event) => handleSectionAnchorClick(event, section.href)}
+                className="shrink-0 rounded-full border border-transparent px-3 py-1 text-xs font-medium text-[#525252] transition-colors hover:border-[#E5E5E5] hover:bg-[#FFFFFF] hover:text-[#171717]"
+              >
+                {section.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      ) : null}
+
       {/* Mobile Navigation Drawer (<dialog>) */}
       <dialog
         ref={drawerRef}
@@ -177,7 +264,15 @@ export function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setDrawerOpen(false)}
+                    onClick={(event) => {
+                      if (isHomePage && item.href === "/") {
+                        event.preventDefault();
+                        setDrawerOpen(false);
+                        window.requestAnimationFrame(() => scrollToSection("#hero"));
+                        return;
+                      }
+                      setDrawerOpen(false);
+                    }}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex min-h-[44px] items-center justify-between rounded-[var(--radius-md)] px-3.5 py-2.5 text-sm font-medium transition-colors",
@@ -190,6 +285,24 @@ export function Navbar() {
                   </Link>
                 );
               })}
+
+              {isHomePage ? (
+                <div className="my-3 border-t border-[var(--color-border)] pt-3 space-y-1">
+                  <p className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+                    Jump to Section
+                  </p>
+                  {HOMEPAGE_SECTION_LINKS.map((section) => (
+                    <a
+                      key={section.href}
+                      href={section.href}
+                      onClick={(event) => handleSectionAnchorClick(event, section.href)}
+                      className="flex min-h-[40px] items-center rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
+                    >
+                      {section.label}
+                    </a>
+                  ))}
+                </div>
+              ) : null}
 
               <div className="my-3 border-t border-[var(--color-border)] pt-3 space-y-1">
                 <Link
