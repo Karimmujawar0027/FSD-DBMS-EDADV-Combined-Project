@@ -119,7 +119,7 @@ export function NavUser({
                 className="cursor-pointer"
               >
                 <LogInIcon />
-                <span>Sign In (Phase 2)</span>
+                <span>Switch Account / Sign In</span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 render={<Link href="/" />}

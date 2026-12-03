@@ -34,8 +34,36 @@ export const updateSession = async (request: NextRequest) => {
     },
   });
 
-  // Refresh the auth session so Server Components receive valid session cookies
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { pathname } = request.nextUrl;
+  const isCitizenRoute = pathname.startsWith("/citizen");
+  const isAdminRoute = pathname.startsWith("/admin");
+
+  if (!user && (isCitizenRoute || isAdminRoute)) {
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    loginUrl.searchParams.set("portal", isAdminRoute ? "admin" : "citizen");
+    loginUrl.searchParams.set("next", pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (user && isAdminRoute) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profile?.role !== "admin") {
+      const citizenUrl = request.nextUrl.clone();
+      citizenUrl.pathname = "/citizen/complaints";
+      citizenUrl.searchParams.set("error", "admin_required");
+      return NextResponse.redirect(citizenUrl);
+    }
+  }
 
   return supabaseResponse;
 };

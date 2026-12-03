@@ -2,9 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Info, UserPlus } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { AlertCircle, CheckCircle2, Eye, EyeOff, UserPlus } from "lucide-react";
+import { toast } from "sonner";
 import { SOLAPUR_WARDS } from "@/lib/constants";
 import { registerSchema, type RegisterFormValues } from "@/lib/validators";
+import { createClient } from "@/utils/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
@@ -12,15 +15,31 @@ import { Select } from "@/components/ui/Select";
 
 type RegisterErrors = Partial<Record<keyof RegisterFormValues, string>>;
 
+const WARD_ID_BY_SLUG: Record<string, number> = {
+  "ward-1": 1,
+  "ward-4": 2,
+  "ward-7": 3,
+  "ward-9": 4,
+  "ward-12": 5,
+  "ward-15": 6,
+  "ward-18": 7,
+  "ward-21": 8,
+  "ward-24": 9,
+  "ward-26": 10,
+};
+
 export function RegisterFormClient() {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [wardId, setWardId] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<RegisterErrors>({});
-  const [phase1Notice, setPhase1Notice] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [successNotice, setSuccessNotice] = useState<string | null>(null);
 
   const wardOptions = SOLAPUR_WARDS.map((w) => ({
     value: w.id,
@@ -36,9 +55,10 @@ export function RegisterFormClient() {
     });
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setPhase1Notice(null);
+    setAuthError(null);
+    setSuccessNotice(null);
 
     const parsed = registerSchema.safeParse({
       fullName,
@@ -61,9 +81,48 @@ export function RegisterFormClient() {
     }
 
     setErrors({});
-    setPhase1Notice(
-      "Citizen registration fields passed Zod validation. Account creation, password hashing, and database storage will be implemented in Phase 2."
-    );
+    setSubmitting(true);
+
+    try {
+      const supabase = createClient();
+      const dbWardId = WARD_ID_BY_SLUG[parsed.data.wardId] ?? null;
+
+      const { data, error } = await supabase.auth.signUp({
+        email: parsed.data.email,
+        password: parsed.data.password,
+        options: {
+          data: {
+            full_name: parsed.data.fullName,
+            ward_id: dbWardId ? String(dbWardId) : undefined,
+          },
+          emailRedirectTo: `${window.location.origin}/login`,
+        },
+      });
+
+      if (error) {
+        setAuthError(error.message);
+        toast.error(error.message);
+        return;
+      }
+
+      if (data.session) {
+        toast.success("Citizen account created!");
+        router.push("/citizen/complaints");
+        router.refresh();
+        return;
+      }
+
+      setSuccessNotice(
+        "Registration submitted! Check your email inbox for a Supabase verification link before signing in."
+      );
+      toast.success("Verification email sent");
+    } catch {
+      const msg = "Unable to register account right now.";
+      setAuthError(msg);
+      toast.error(msg);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -172,23 +231,31 @@ export function RegisterFormClient() {
           variant="primary"
           size="lg"
           fullWidth
+          disabled={submitting}
           leftIcon={<UserPlus className="h-4 w-4" aria-hidden="true" />}
         >
-          Create Citizen Account (UI Preview)
+          {submitting ? "Creating Account..." : "Create Citizen Account"}
         </Button>
       </form>
 
-      {phase1Notice ? (
+      {authError ? (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-danger-border)] bg-[var(--color-danger-bg)] p-3.5 text-xs leading-relaxed text-[var(--color-danger)]"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{authError}</span>
+        </div>
+      ) : null}
+
+      {successNotice ? (
         <div
           role="status"
           aria-live="polite"
-          className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-primary-border)] bg-[var(--color-primary-soft)] p-3.5 text-xs leading-relaxed text-[var(--color-navy)]"
+          className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-success-border)] bg-[var(--color-success-bg)] p-3.5 text-xs leading-relaxed text-[var(--color-success)]"
         >
-          <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]"
-            aria-hidden="true"
-          />
-          <span>{phase1Notice}</span>
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{successNotice}</span>
         </div>
       ) : null}
 
