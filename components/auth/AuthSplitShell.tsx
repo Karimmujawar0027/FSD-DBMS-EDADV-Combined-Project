@@ -61,7 +61,7 @@ export function AuthSplitShell({
                 className="mt-0.5 h-4 w-4 shrink-0 text-[#FAFAFA]"
                 aria-hidden="true"
               />
-              <span>Phase 1 UI foundation ready for Auth.js integration in Phase 2</span>
+              <span>Supabase Auth session refresh and role-based portal access</span>
             </li>
           </ul>
         </div>
@@ -69,9 +69,9 @@ export function AuthSplitShell({
         <div className="relative rounded-[var(--radius-lg)] border border-[#262626] dark:border-[#26382C] bg-[#262626]/80 dark:bg-[#16231B] p-4 flex items-start gap-3">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#D4D4D4]" aria-hidden="true" />
           <p className="text-xs leading-relaxed text-[#D4D4D4]">
-            <span className="font-semibold text-[#FAFAFA]">Phase 1 UI Notice: </span>
-            Authentication forms demonstrate layout, accessibility, and schema
-            validation only. Live credential verification activates in Phase 2.
+            <span className="font-semibold text-[#FAFAFA]">Supabase Auth Active: </span>
+            Citizen and Administration accounts authenticate via Supabase Auth
+            with role verification in <code className="font-mono">public.profiles</code>.
           </p>
         </div>
       </aside>

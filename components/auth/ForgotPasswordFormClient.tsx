@@ -50,8 +50,11 @@ export function ForgotPasswordFormClient() {
         "If an account exists for that email, a Supabase password reset link has been sent."
       );
       toast.success("Password reset email requested");
-    } catch {
-      const msg = "Unable to send password reset request right now.";
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : "Unable to send password reset request right now.";
       setAuthError(msg);
       toast.error(msg);
     } finally {

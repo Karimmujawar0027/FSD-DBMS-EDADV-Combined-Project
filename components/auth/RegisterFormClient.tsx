@@ -116,8 +116,11 @@ export function RegisterFormClient() {
         "Registration submitted! Check your email inbox for a Supabase verification link before signing in."
       );
       toast.success("Verification email sent");
-    } catch {
-      const msg = "Unable to register account right now.";
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : "Unable to register account right now.";
       setAuthError(msg);
       toast.error(msg);
     } finally {

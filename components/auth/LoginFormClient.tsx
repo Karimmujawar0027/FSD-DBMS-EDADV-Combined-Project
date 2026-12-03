@@ -138,8 +138,11 @@ function LoginFormInner({
       );
       router.push(destination);
       router.refresh();
-    } catch {
-      const fallbackErr = "Unable to connect to authentication service.";
+    } catch (err) {
+      const fallbackErr =
+        err instanceof Error && err.message
+          ? err.message
+          : "Unable to connect to authentication service.";
       setAuthError(fallbackErr);
       toast.error(fallbackErr);
     } finally {
