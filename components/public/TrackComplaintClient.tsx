@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Clock,
   FileSearch,
+  Loader2,
   MapPin,
   Search,
   ShieldCheck,
@@ -18,6 +19,11 @@ import {
 import type { ComplaintRecord } from "@/types";
 import { SOLAPUR_MAP_CENTER } from "@/lib/constants";
 import { DEMO_COMPLAINTS } from "@/lib/demo-data";
+import {
+  mapGrievanceRowToComplaintRecord,
+  type GrievanceViewRow,
+} from "@/lib/supabase/grievances";
+import { createClient } from "@/utils/supabase/client";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
@@ -52,10 +58,67 @@ export function TrackComplaintClient() {
 function TrackComplaintInner({ initialRef }: { initialRef: string }) {
   const [query, setQuery] = useState<string>(initialRef);
   const [activeRef, setActiveRef] = useState<string>(initialRef);
+  const [remoteComplaint, setRemoteComplaint] =
+    useState<ComplaintRecord | null>(null);
+  const [isSearchingRemote, setIsSearchingRemote] = useState<boolean>(() => {
+    const trimmed = initialRef.trim().toLowerCase();
+    return Boolean(
+      trimmed &&
+        !DEMO_COMPLAINTS.some(
+          (c) => c.referenceId.toLowerCase() === trimmed
+        )
+    );
+  });
 
-  const matchedComplaint: ComplaintRecord | undefined = DEMO_COMPLAINTS.find(
+  const demoMatch: ComplaintRecord | undefined = DEMO_COMPLAINTS.find(
     (c) => c.referenceId.toLowerCase() === activeRef.trim().toLowerCase()
   );
+
+  useEffect(() => {
+    const trimmed = activeRef.trim();
+    if (!trimmed || demoMatch) {
+      return;
+    }
+
+    let active = true;
+    const supabase = createClient();
+
+    async function lookupGrievance() {
+      try {
+        const { data, error } = await supabase
+          .from("vw_grievance_details")
+          .select("*")
+          .ilike("reference_id", trimmed)
+          .maybeSingle();
+
+        if (!active) return;
+        if (!error && data) {
+          setRemoteComplaint(
+            mapGrievanceRowToComplaintRecord(data as GrievanceViewRow)
+          );
+        } else {
+          setRemoteComplaint(null);
+        }
+      } catch {
+        if (active) setRemoteComplaint(null);
+      } finally {
+        if (active) setIsSearchingRemote(false);
+      }
+    }
+
+    void lookupGrievance();
+
+    return () => {
+      active = false;
+    };
+  }, [activeRef, demoMatch]);
+
+  const matchedComplaint: ComplaintRecord | undefined =
+    demoMatch ??
+    (remoteComplaint &&
+    remoteComplaint.referenceId.toLowerCase() === activeRef.trim().toLowerCase()
+      ? remoteComplaint
+      : undefined);
 
   const resolutionStage = matchedComplaint
     ? matchedComplaint.timeline.find((step) => step.active)?.step ??
@@ -67,17 +130,28 @@ function TrackComplaintInner({ initialRef }: { initialRef: string }) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setActiveRef(query.trim());
+    const nextRef = query.trim();
+    const matchesDemo = DEMO_COMPLAINTS.some(
+      (c) => c.referenceId.toLowerCase() === nextRef.toLowerCase()
+    );
+    setRemoteComplaint(null);
+    setIsSearchingRemote(Boolean(nextRef && !matchesDemo));
+    setActiveRef(nextRef);
   };
 
   const handleQuickSelect = (refId: string) => {
     setQuery(refId);
+    setRemoteComplaint(null);
+    setIsSearchingRemote(false);
     setActiveRef(refId);
   };
 
   return (
     <div className="space-y-6">
-      <DemoNoticeBanner message="Tracking lookups query Phase 1 demonstration records. Select any sample reference ID below or pass ?ref= in the URL to inspect different complaint lifecycle stages." />
+      <DemoNoticeBanner
+        title="Live Supabase & Demo Tracking"
+        message="Enter any citizen-submitted Supabase reference ID (e.g., from My Complaints) or choose one of the demonstration sample IDs below to inspect complaint milestones."
+      />
 
       {/* Reference ID Search */}
       <Card padding="md">
@@ -136,11 +210,21 @@ function TrackComplaintInner({ initialRef }: { initialRef: string }) {
       </Card>
 
       {/* Matched Complaint View or Not Found State */}
-      {!matchedComplaint ? (
+      {isSearchingRemote && !matchedComplaint ? (
+        <Card padding="lg" className="flex items-center justify-center gap-3 py-12">
+          <Loader2
+            className="h-5 w-5 animate-spin text-[var(--color-primary)]"
+            aria-hidden="true"
+          />
+          <p className="text-sm text-[var(--color-text-secondary)]">
+            Looking up {activeRef} in CivicCare Supabase records...
+          </p>
+        </Card>
+      ) : !matchedComplaint ? (
         <EmptyState
           icon={<FileSearch className="h-6 w-6" />}
-          title={`No demonstration record found for "${activeRef || "empty query"}"`}
-          description="Verify the reference format (e.g., CC-SOL-2026-0142) or choose one of the sample demonstration reference IDs above."
+          title={`No record found for "${activeRef || "empty query"}"`}
+          description="Verify your complaint reference ID (e.g., CC-SOL-2026-...) or choose one of the sample demonstration reference IDs above."
           action={
             <Button
               variant="outline"

@@ -45,7 +45,7 @@ async function CitizenComplaintsContent({
     ? await supabase
         .from("vw_grievance_details")
         .select(
-          "complaint_id, category, sub_category, ward_name, grievance_status, grievance_date, staff_remarks"
+          "complaint_id, reference_id, title, severity, address, category, sub_category, ward_name, grievance_status, grievance_date, staff_remarks"
         )
         .eq("user_id", user.id)
         .order("grievance_date", { ascending: false })
@@ -156,38 +156,58 @@ async function CitizenComplaintsContent({
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--color-border)] bg-[var(--color-bg-secondary)]/70 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
-                  <th className="px-5 py-3">Complaint ID</th>
-                  <th className="px-5 py-3">Category</th>
-                  <th className="px-5 py-3">Ward</th>
+                  <th className="px-5 py-3">Reference ID</th>
+                  <th className="px-5 py-3">Issue &amp; Category</th>
+                  <th className="px-5 py-3">Ward &amp; Location</th>
                   <th className="px-5 py-3">Status</th>
-                  <th className="px-5 py-3">Remarks</th>
+                  <th className="px-5 py-3">Remarks / Track</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--color-border)]">
-                {myGrievances.map((row) => (
-                  <tr key={row.complaint_id}>
-                    <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[var(--color-navy)]">
-                      #{row.complaint_id}
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <p className="font-medium text-[var(--color-text-primary)]">
-                        {row.category}
-                      </p>
-                      <p className="text-xs text-[var(--color-text-secondary)]">
-                        {row.sub_category}
-                      </p>
-                    </td>
-                    <td className="px-5 py-3.5 text-xs text-[var(--color-text-secondary)]">
-                      {row.ward_name}
-                    </td>
-                    <td className="px-5 py-3.5 text-xs font-medium text-[var(--color-primary)]">
-                      {row.grievance_status ?? "Registered"}
-                    </td>
-                    <td className="px-5 py-3.5 text-xs text-[var(--color-text-secondary)]">
-                      {row.staff_remarks ?? "—"}
-                    </td>
-                  </tr>
-                ))}
+                {myGrievances.map((row) => {
+                  const refCode =
+                    row.reference_id ?? `#${row.complaint_id}`;
+                  return (
+                    <tr key={row.complaint_id}>
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[var(--color-navy)] whitespace-nowrap">
+                        {refCode}
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <p className="font-medium text-[var(--color-text-primary)]">
+                          {row.title ?? row.sub_category ?? row.category}
+                        </p>
+                        <p className="text-xs text-[var(--color-text-secondary)]">
+                          {row.category}
+                          {row.severity ? ` • ${String(row.severity).toUpperCase()}` : ""}
+                        </p>
+                      </td>
+                      <td className="px-5 py-3.5 text-xs text-[var(--color-text-secondary)]">
+                        <p className="font-medium text-[var(--color-text-primary)]">
+                          {row.ward_name}
+                        </p>
+                        {row.address ? (
+                          <p className="mt-0.5 line-clamp-1">{row.address}</p>
+                        ) : null}
+                      </td>
+                      <td className="px-5 py-3.5 text-xs font-medium text-[var(--color-primary)] whitespace-nowrap">
+                        {row.grievance_status ?? "Registered"}
+                      </td>
+                      <td className="px-5 py-3.5 text-xs text-[var(--color-text-secondary)]">
+                        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+                          <span>{row.staff_remarks ?? "Awaiting municipal review"}</span>
+                          {row.reference_id ? (
+                            <Link
+                              href={`/track?ref=${encodeURIComponent(row.reference_id)}`}
+                              className="inline-flex shrink-0 items-center font-semibold text-[var(--color-primary)] hover:underline"
+                            >
+                              Track
+                            </Link>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

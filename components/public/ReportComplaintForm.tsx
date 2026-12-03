@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import {
+  ArrowUpRight,
   Bookmark,
   Camera,
   CheckCircle2,
   Eye,
   EyeOff,
+  Loader2,
   Lock,
+  LogIn,
   Send,
   Shield,
   Trash2,
@@ -17,7 +21,12 @@ import {
 import type { CategorySlug, ComplaintSeverity, MapCoordinate } from "@/types";
 import { ISSUE_CATEGORIES, SOLAPUR_WARDS } from "@/lib/constants";
 import { complaintSchema, type ComplaintFormValues } from "@/lib/validators";
-import { Button } from "@/components/ui/Button";
+import {
+  insertUserGrievance,
+  type SubmitGrievanceResult,
+} from "@/lib/supabase/grievances";
+import { createClient } from "@/utils/supabase/client";
+import { Button, buttonVariants } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
@@ -79,6 +88,7 @@ function ReportComplaintFormInner({
 }: {
   initialCategory: CategorySlug;
 }) {
+  const router = useRouter();
   const [category, setCategory] = useState<CategorySlug>(initialCategory);
   const [severity, setSeverity] = useState<ComplaintSeverity>("medium");
   const [title, setTitle] = useState("");
@@ -94,6 +104,40 @@ function ReportComplaintFormInner({
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
   const [draftSavedAt, setDraftSavedAt] = useState<string | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [signedInUser, setSignedInUser] = useState<{
+    id: string;
+    email: string | null;
+  } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedResult, setSubmittedResult] =
+    useState<SubmitGrievanceResult | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const supabase = createClient();
+    supabase.auth
+      .getUser()
+      .then(({ data }) => {
+        if (!active) return;
+        setSignedInUser(
+          data.user
+            ? { id: data.user.id, email: data.user.email ?? null }
+            : null
+        );
+      })
+      .catch(() => {
+        if (!active) return;
+        setSignedInUser(null);
+      })
+      .finally(() => {
+        if (active) setAuthLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const wardOptions = SOLAPUR_WARDS.map((w) => ({
     value: w.id,
@@ -240,7 +284,7 @@ function ReportComplaintFormInner({
     setSelectedFileNames(names);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const parsed = complaintSchema.safeParse({
@@ -275,11 +319,45 @@ function ReportComplaintFormInner({
     }
 
     setErrors({});
-    toast.success("Complaint details validated");
-    setPreviewModalOpen(true);
+    setIsSubmitting(true);
+
+    try {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) {
+        toast.info(
+          "Please sign in to store this complaint in your CivicCare account. Your draft stays saved locally."
+        );
+        router.push("/login?portal=citizen&next=/report");
+        return;
+      }
+
+      const result = await insertUserGrievance(supabase, {
+        userId: user.id,
+        values: parsed.data,
+        attachmentNames: selectedFileNames,
+      });
+
+      setSubmittedResult(result);
+      window.localStorage.removeItem(REPORT_DRAFT_KEY);
+      setDraftSavedAt(null);
+      toast.success(`Issue submitted! Reference ID: ${result.referenceId}`);
+      setPreviewModalOpen(true);
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Unable to submit issue to Supabase right now.";
+      toast.error(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleReset = () => {
+  const resetFields = () => {
     setTitle("");
     setDescription("");
     setWardId("");
@@ -293,15 +371,45 @@ function ReportComplaintFormInner({
     setErrors({});
     window.localStorage.removeItem(REPORT_DRAFT_KEY);
     setDraftSavedAt(null);
+  };
+
+  const handleReset = () => {
+    resetFields();
+    setSubmittedResult(null);
     toast.success("Draft cleared and form reset");
   };
 
   return (
     <div className="space-y-6">
-      <DemoNoticeBanner
-        title="Phase 1 Interactive Submission Structure"
-        message="This form performs client-side Zod schema validation and previews your structured payload. Live database persistence, Cloudinary media upload, and reference number generation will be enabled in Phase 2."
-      />
+      {signedInUser ? (
+        <DemoNoticeBanner
+          title="Account Connected (Supabase Storage)"
+          message={`Signed in as ${signedInUser.email ?? "registered citizen"}. Submitted issues are stored directly in your CivicCare Supabase account and appear under My Complaints.`}
+        />
+      ) : !authLoading ? (
+        <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-xs sm:text-sm">
+            <p className="font-semibold text-[var(--color-navy)]">
+              Sign in required to save issues to your account
+            </p>
+            <p className="mt-0.5 text-[var(--color-text-secondary)]">
+              You can fill out your report now — drafts are saved locally in your
+              browser and preserved when you sign in.
+            </p>
+          </div>
+          <Link
+            href="/login?portal=citizen&next=/report"
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "shrink-0",
+            })}
+          >
+            <LogIn className="h-4 w-4" aria-hidden="true" />
+            Sign In to Submit
+          </Link>
+        </div>
+      ) : null}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Main Form */}
@@ -615,9 +723,23 @@ function ReportComplaintFormInner({
                       type="submit"
                       variant="primary"
                       size="lg"
-                      leftIcon={<Send className="h-4 w-4" aria-hidden="true" />}
+                      disabled={isSubmitting}
+                      leftIcon={
+                        isSubmitting ? (
+                          <Loader2
+                            className="h-4 w-4 animate-spin"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Send className="h-4 w-4" aria-hidden="true" />
+                        )
+                      }
                     >
-                      Validate &amp; Preview Submission
+                      {isSubmitting
+                        ? "Submitting to Supabase..."
+                        : signedInUser
+                          ? "Submit Issue Report"
+                          : "Sign In & Submit Issue"}
                     </Button>
                   </div>
                 </div>
@@ -683,7 +805,7 @@ function ReportComplaintFormInner({
                   aria-hidden="true"
                 />
                 <span>
-                  No personal data is transmitted or stored in Phase 1.
+                  Reports are linked securely to your authenticated Supabase account.
                 </span>
               </li>
             </ul>
@@ -691,32 +813,56 @@ function ReportComplaintFormInner({
         </aside>
       </div>
 
-      {/* Phase 1 Validation Preview Modal */}
+      {/* Submission Confirmation Modal */}
       <Modal
         open={previewModalOpen}
         onClose={() => setPreviewModalOpen(false)}
-        title="Complaint Payload Validated (Phase 1 Preview)"
-        description="Your entries passed client-side Zod validation. Database submission will be connected in Phase 2."
+        title="Issue Submitted & Stored"
+        description={
+          submittedResult
+            ? `Saved to your CivicCare account under Reference ID ${submittedResult.referenceId}.`
+            : "Your complaint has been recorded."
+        }
         footer={
           <>
-            <Button variant="outline" onClick={() => setPreviewModalOpen(false)}>
-              Continue Editing
-            </Button>
+            <Link
+              href={
+                submittedResult
+                  ? `/track?ref=${encodeURIComponent(submittedResult.referenceId)}`
+                  : "/track"
+              }
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Track Issue
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/citizen/complaints"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              My Complaints
+            </Link>
             <Button
               variant="primary"
               onClick={() => {
                 setPreviewModalOpen(false);
-                handleReset();
+                resetFields();
+                setSubmittedResult(null);
               }}
             >
-              Done &amp; Clear Form
+              Report Another Issue
             </Button>
           </>
         }
       >
         <div className="space-y-4 text-sm">
           <div className="rounded-[var(--radius-md)] border border-[var(--color-success-border)] bg-[var(--color-success-bg)] p-3 text-xs text-[var(--color-success)] font-medium">
-            Schema validation passed cleanly. No backend record was created (Phase 1 scope).
+            Stored in Supabase PostgreSQL under your account.
+            {submittedResult ? (
+              <span className="ml-1 font-mono font-semibold">
+                Ref: {submittedResult.referenceId}
+              </span>
+            ) : null}
           </div>
           <dl className="grid grid-cols-1 gap-3 text-xs">
             <div className="border-b border-[var(--color-border)] pb-2">

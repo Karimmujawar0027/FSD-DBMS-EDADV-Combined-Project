@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   List,
   Map as MapIcon,
@@ -10,6 +10,11 @@ import {
 } from "lucide-react";
 import type { CategorySlug, ComplaintRecord, ComplaintStatus } from "@/types";
 import { ISSUE_CATEGORIES, SOLAPUR_WARDS } from "@/lib/constants";
+import {
+  mapGrievanceRowToComplaintRecord,
+  type GrievanceViewRow,
+} from "@/lib/supabase/grievances";
+import { createClient } from "@/utils/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
@@ -37,6 +42,7 @@ const STATUS_OPTIONS = [
 export function ExploreComplaintsClient({
   initialComplaints,
 }: ExploreComplaintsClientProps) {
+  const [liveComplaints, setLiveComplaints] = useState<ComplaintRecord[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<CategorySlug | "all">("all");
   const [selectedWard, setSelectedWard] = useState<string>("all");
@@ -44,6 +50,42 @@ export function ExploreComplaintsClient({
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [upvotedIds, setUpvotedIds] = useState<Record<string, boolean>>({});
   const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const supabase = createClient();
+
+    supabase
+      .from("vw_grievance_details")
+      .select("*")
+      .eq("is_public", true)
+      .not("title", "is", null)
+      .order("grievance_date", { ascending: false })
+      .limit(30)
+      .then(({ data, error }) => {
+        if (!active || error || !data) return;
+        setLiveComplaints(
+          (data as GrievanceViewRow[]).map(mapGrievanceRowToComplaintRecord)
+        );
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allComplaints = useMemo(() => {
+    const seen = new Set<string>();
+    const combined: ComplaintRecord[] = [];
+    for (const item of [...liveComplaints, ...initialComplaints]) {
+      const key = item.referenceId.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        combined.push(item);
+      }
+    }
+    return combined;
+  }, [liveComplaints, initialComplaints]);
 
   const categoryOptions = useMemo(
     () => [
@@ -63,7 +105,7 @@ export function ExploreComplaintsClient({
 
   const filteredComplaints = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return initialComplaints.filter((item) => {
+    return allComplaints.filter((item) => {
       if (selectedCategory !== "all" && item.category !== selectedCategory) {
         return false;
       }
@@ -83,7 +125,7 @@ export function ExploreComplaintsClient({
       );
     });
   }, [
-    initialComplaints,
+    allComplaints,
     searchQuery,
     selectedCategory,
     selectedWard,
@@ -109,7 +151,7 @@ export function ExploreComplaintsClient({
       ...prev,
       [id]: !currentlyUpvoted,
     }));
-    const target = initialComplaints.find((c) => c.id === id);
+    const target = allComplaints.find((c) => c.id === id);
     setToast({
       id: `${id}-${Date.now()}`,
       variant: currentlyUpvoted ? "info" : "success",
@@ -124,7 +166,10 @@ export function ExploreComplaintsClient({
 
   return (
     <div className="space-y-6">
-      <DemoNoticeBanner message="Displaying demonstration complaint records across 10 Solapur wards. Search, filtering, and citizen support toggles operate locally on preview data in Phase 1." />
+      <DemoNoticeBanner
+        title="Live Supabase & Demo Records"
+        message="Showing newly submitted public issues from Supabase alongside demonstration complaint records across 10 Solapur wards."
+      />
 
       {/* Search & Filter Controls */}
       <Card padding="md">
@@ -216,9 +261,9 @@ export function ExploreComplaintsClient({
           </span>{" "}
           of{" "}
           <span className="font-semibold text-[var(--color-navy)] tabular-nums">
-            {initialComplaints.length}
+            {allComplaints.length}
           </span>{" "}
-          demonstration complaints
+          public complaints
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
