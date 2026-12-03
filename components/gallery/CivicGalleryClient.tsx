@@ -1,4 +1,4 @@
-git push - u origin backend"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import Image from "next/image";

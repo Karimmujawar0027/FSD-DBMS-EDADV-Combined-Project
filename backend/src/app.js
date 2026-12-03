@@ -14,6 +14,20 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
 
+// Root info route (useful when inspecting the backend URL directly)
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    service: "civiccare-backend",
+    message: "CivicCare Express API is running.",
+    endpoints: {
+      health: "/api/health",
+      grievances: "/api/grievances",
+      analytics: "/api/analytics",
+    },
+  });
+});
+
 // API routes
 app.use("/api", apiRouter);
 
