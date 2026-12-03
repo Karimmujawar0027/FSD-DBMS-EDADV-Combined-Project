@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full antialiased", inter.variable, jetbrainsMono.variable)}
     >
       <body className="min-h-full flex flex-col bg-[var(--color-bg-main)] text-[var(--color-text-primary)]">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 3500,
+              style: {
+                background: "var(--color-surface)",
+                color: "var(--color-text-primary)",
+                border: "1px solid var(--color-border)",
+              },
+            }}
+          />
+        </ThemeProvider>
       </body>
     </html>
   );

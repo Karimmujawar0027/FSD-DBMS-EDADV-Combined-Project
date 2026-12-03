@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import toast from "react-hot-toast";
 import {
+  Bookmark,
   Camera,
   CheckCircle2,
   Eye,
@@ -43,6 +45,20 @@ const SEVERITY_OPTIONS: Array<{
 ];
 
 type FormErrors = Partial<Record<keyof ComplaintFormValues, string>>;
+const REPORT_DRAFT_KEY = "civiccare-report-draft";
+
+interface ReportDraft {
+  category: CategorySlug;
+  severity: ComplaintSeverity;
+  title: string;
+  description: string;
+  wardId: string;
+  address: string;
+  pickedCoordinates: MapCoordinate | null;
+  isAnonymous: boolean;
+  isPublic: boolean;
+  savedAt: string;
+}
 
 export function ReportComplaintForm() {
   const searchParams = useSearchParams();
@@ -76,6 +92,8 @@ function ReportComplaintFormInner({
   const [selectedFileNames, setSelectedFileNames] = useState<string[]>([]);
   const [errors, setErrors] = useState<FormErrors>({});
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [draftSavedAt, setDraftSavedAt] = useState<string | null>(null);
 
   const wardOptions = SOLAPUR_WARDS.map((w) => ({
     value: w.id,
@@ -85,6 +103,91 @@ function ReportComplaintFormInner({
   const selectedCategoryObj = ISSUE_CATEGORIES.find((c) => c.slug === category);
   const selectedWardObj = SOLAPUR_WARDS.find((w) => w.id === wardId);
 
+  useEffect(() => {
+    const restoreTimeoutId = window.setTimeout(() => {
+      try {
+        const storedDraft = window.localStorage.getItem(REPORT_DRAFT_KEY);
+        if (storedDraft) {
+          const draft = JSON.parse(storedDraft) as ReportDraft;
+          setCategory(draft.category);
+          setSeverity(draft.severity);
+          setTitle(draft.title);
+          setDescription(draft.description);
+          setWardId(draft.wardId);
+          setAddress(draft.address);
+          setPickedCoordinates(draft.pickedCoordinates);
+          setIsAnonymous(draft.isAnonymous);
+          setIsPublic(draft.isPublic);
+          setDraftSavedAt(draft.savedAt);
+          toast.success("Saved report draft restored", {
+            id: "draft-restored",
+          });
+        }
+      } catch {
+        window.localStorage.removeItem(REPORT_DRAFT_KEY);
+        toast.error("Could not restore the saved report draft");
+      } finally {
+        setDraftReady(true);
+      }
+    }, 0);
+
+    return () => window.clearTimeout(restoreTimeoutId);
+  }, []);
+
+  useEffect(() => {
+    if (!draftReady) return;
+
+    const hasDraftContent =
+      title.trim() ||
+      description.trim() ||
+      wardId ||
+      address.trim() ||
+      pickedCoordinates ||
+      isAnonymous ||
+      !isPublic ||
+      category !== initialCategory ||
+      severity !== "medium";
+
+    if (!hasDraftContent) {
+      window.localStorage.removeItem(REPORT_DRAFT_KEY);
+      const clearStatusTimeoutId = window.setTimeout(() => {
+        setDraftSavedAt(null);
+      }, 0);
+      return () => window.clearTimeout(clearStatusTimeoutId);
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      const draft: ReportDraft = {
+        category,
+        severity,
+        title,
+        description,
+        wardId,
+        address,
+        pickedCoordinates,
+        isAnonymous,
+        isPublic,
+        savedAt: new Date().toISOString(),
+      };
+      window.localStorage.setItem(REPORT_DRAFT_KEY, JSON.stringify(draft));
+      setDraftSavedAt(draft.savedAt);
+    }, 700);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [
+    address,
+    category,
+    description,
+    draftReady,
+    initialCategory,
+    isAnonymous,
+    isPublic,
+    pickedCoordinates,
+    severity,
+    title,
+    wardId,
+  ]);
+
   const clearFieldError = (field: keyof ComplaintFormValues) => {
     setErrors((prev) => {
       if (!prev[field]) return prev;
@@ -92,6 +195,40 @@ function ReportComplaintFormInner({
       delete next[field];
       return next;
     });
+  };
+
+  const saveDraft = () => {
+    const hasDraftContent =
+      title.trim() ||
+      description.trim() ||
+      wardId ||
+      address.trim() ||
+      pickedCoordinates ||
+      isAnonymous ||
+      !isPublic ||
+      category !== initialCategory ||
+      severity !== "medium";
+
+    if (!hasDraftContent) {
+      toast.error("Enter some report details before saving a draft");
+      return;
+    }
+
+    const draft: ReportDraft = {
+      category,
+      severity,
+      title,
+      description,
+      wardId,
+      address,
+      pickedCoordinates,
+      isAnonymous,
+      isPublic,
+      savedAt: new Date().toISOString(),
+    };
+    window.localStorage.setItem(REPORT_DRAFT_KEY, JSON.stringify(draft));
+    setDraftSavedAt(draft.savedAt);
+    toast.success("Report draft saved");
   };
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -128,6 +265,7 @@ function ReportComplaintFormInner({
         }
       }
       setErrors(nextErrors);
+      toast.error("Please correct the highlighted report fields");
       const firstKey = Object.keys(nextErrors)[0];
       if (firstKey) {
         const targetEl = document.getElementById(`report-${firstKey}`);
@@ -137,6 +275,7 @@ function ReportComplaintFormInner({
     }
 
     setErrors({});
+    toast.success("Complaint details validated");
     setPreviewModalOpen(true);
   };
 
@@ -146,11 +285,15 @@ function ReportComplaintFormInner({
     setWardId("");
     setAddress("");
     setPickedCoordinates(null);
+    setCategory(initialCategory);
     setSeverity("medium");
     setIsAnonymous(false);
     setIsPublic(true);
     setSelectedFileNames([]);
     setErrors({});
+    window.localStorage.removeItem(REPORT_DRAFT_KEY);
+    setDraftSavedAt(null);
+    toast.success("Draft cleared and form reset");
   };
 
   return (
@@ -441,23 +584,43 @@ function ReportComplaintFormInner({
               </div>
 
               {/* Submit Bar */}
-              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[var(--color-border)] pt-6">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={handleReset}
-                  leftIcon={<Trash2 className="h-4 w-4" aria-hidden="true" />}
-                >
-                  Reset Form
-                </Button>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  leftIcon={<Send className="h-4 w-4" aria-hidden="true" />}
-                >
-                  Validate &amp; Preview Submission
-                </Button>
+              <div className="space-y-3 border-t border-[var(--color-border)] pt-6">
+                {draftSavedAt ? (
+                  <p className="text-xs text-[var(--color-text-secondary)]">
+                    Draft saved at {new Date(draftSavedAt).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </p>
+                ) : null}
+                <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    onClick={handleReset}
+                    leftIcon={<Trash2 className="h-4 w-4" aria-hidden="true" />}
+                  >
+                    Reset Form
+                  </Button>
+                  <div className="flex flex-col-reverse sm:flex-row gap-2.5">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={saveDraft}
+                      leftIcon={<Bookmark className="h-4 w-4" aria-hidden="true" />}
+                    >
+                      Save Draft
+                    </Button>
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="lg"
+                      leftIcon={<Send className="h-4 w-4" aria-hidden="true" />}
+                    >
+                      Validate &amp; Preview Submission
+                    </Button>
+                  </div>
+                </div>
               </div>
             </form>
           </Card>
