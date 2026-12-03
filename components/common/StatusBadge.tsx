@@ -16,19 +16,23 @@ const STATUS_STYLES: Record<
   { classes: string; Icon: typeof Clock }
 > = {
   submitted: {
-    classes: "bg-[#F5F5F5] text-[#404040] border-[#E5E5E5]",
+    classes:
+      "bg-[#F5F5F5] dark:bg-[#111C16] text-[#404040] dark:text-[#A7B5AA] border-[#E5E5E5] dark:border-[#26382C]",
     Icon: FileCheck2,
   },
   under_review: {
-    classes: "bg-[#EDEDED] text-[#171717] border-[#D4D4D4]",
+    classes:
+      "bg-[#EDEDED] dark:bg-[#16231B] text-[#171717] dark:text-[#F1F5F2] border-[#D4D4D4] dark:border-[#32493A]",
     Icon: Eye,
   },
   in_progress: {
-    classes: "bg-[#262626] text-[#FAFAFA] border-[#262626]",
+    classes:
+      "bg-[#262626] dark:bg-[#228B22] text-[#FAFAFA] dark:text-[#FFFFFF] border-[#262626] dark:border-[#228B22]",
     Icon: Clock,
   },
   resolved: {
-    classes: "bg-[#FFFFFF] text-[#171717] border-[#A3A3A3]",
+    classes:
+      "bg-[#FFFFFF] dark:bg-[#111C16] text-[#171717] dark:text-[#4ADE80] border-[#A3A3A3] dark:border-[#228B22]/60",
     Icon: CheckCircle2,
   },
 };
@@ -62,19 +66,23 @@ const SEVERITY_STYLES: Record<
   { classes: string; Icon: typeof AlertTriangle | null }
 > = {
   low: {
-    classes: "bg-[#F5F5F5] text-[#737373] border-[#E5E5E5]",
+    classes:
+      "bg-[#F5F5F5] dark:bg-[#111C16] text-[#737373] dark:text-[#A7B5AA] border-[#E5E5E5] dark:border-[#26382C]",
     Icon: null,
   },
   medium: {
-    classes: "bg-[#EDEDED] text-[#404040] border-[#D4D4D4]",
+    classes:
+      "bg-[#EDEDED] dark:bg-[#16231B] text-[#404040] dark:text-[#D4E0D7] border-[#D4D4D4] dark:border-[#26382C]",
     Icon: null,
   },
   high: {
-    classes: "bg-[#E5E5E5] text-[#171717] border-[#A3A3A3]",
+    classes:
+      "bg-[#E5E5E5] dark:bg-[#1A2B21] text-[#171717] dark:text-[#4ADE80] border-[#A3A3A3] dark:border-[#228B22]/60",
     Icon: AlertTriangle,
   },
   critical: {
-    classes: "bg-[#171717] text-[#FAFAFA] border-[#171717]",
+    classes:
+      "bg-[#171717] dark:bg-[#228B22] text-[#FAFAFA] dark:text-[#FFFFFF] border-[#171717] dark:border-[#4ADE80]/40",
     Icon: Flame,
   },
 };

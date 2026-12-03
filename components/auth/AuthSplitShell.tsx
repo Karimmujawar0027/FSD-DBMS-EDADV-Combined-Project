@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, CheckCircle2, Info } from "lucide-react";
 import { PLATFORM_META } from "@/lib/constants";
 import { CivicCareLogo } from "@/components/common/CivicCareLogo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export function AuthSplitShell({
   title,
@@ -16,7 +17,7 @@ export function AuthSplitShell({
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[var(--color-bg-main)]">
       {/* Left Brand / Civic Precision Panel */}
-      <aside className="relative hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#171717] p-10 text-[#FAFAFA] overflow-hidden">
+      <aside className="relative hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#171717] dark:bg-[#111C16] dark:border-r dark:border-[#26382C] p-10 text-[#FAFAFA] overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 opacity-10 bg-civic-grid"
           aria-hidden="true"
@@ -65,7 +66,7 @@ export function AuthSplitShell({
           </ul>
         </div>
 
-        <div className="relative rounded-[var(--radius-lg)] border border-[#262626] bg-[#262626]/80 p-4 flex items-start gap-3">
+        <div className="relative rounded-[var(--radius-lg)] border border-[#262626] dark:border-[#26382C] bg-[#262626]/80 dark:bg-[#16231B] p-4 flex items-start gap-3">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#D4D4D4]" aria-hidden="true" />
           <p className="text-xs leading-relaxed text-[#D4D4D4]">
             <span className="font-semibold text-[#FAFAFA]">Phase 1 UI Notice: </span>
@@ -86,9 +87,12 @@ export function AuthSplitShell({
             <span>Back to CivicCare Home</span>
           </Link>
 
-          <Link href="/" aria-label="CivicCare Home" className="inline-flex items-center lg:hidden group">
-            <CivicCareLogo variant="compact" surface="auto" size={28} />
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link href="/" aria-label="CivicCare Home" className="inline-flex items-center lg:hidden group">
+              <CivicCareLogo variant="compact" surface="auto" size={28} />
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
 
         <div className="mx-auto my-8 w-full max-w-md space-y-6">

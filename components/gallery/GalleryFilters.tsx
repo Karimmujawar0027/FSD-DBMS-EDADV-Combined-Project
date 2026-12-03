@@ -24,20 +24,20 @@ export function GalleryFilters({
   return (
     <section
       aria-label="Civic issue category filters"
-      className="space-y-4 rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 sm:p-5 shadow-[0_1px_2px_rgba(10,10,10,0.03)]"
+      className="space-y-4 rounded-2xl border border-[#E5E5E5] dark:border-[#26382C] bg-[#FFFFFF] dark:bg-[#16231B] p-4 sm:p-5 shadow-[0_1px_2px_rgba(10,10,10,0.03)]"
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#171717]">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#171717] dark:text-[#F1F5F2]">
           <SlidersHorizontal
-            className="h-4 w-4 text-[#15803D]"
+            className="h-4 w-4 text-[#15803D] dark:text-[#4ADE80]"
             aria-hidden="true"
           />
           <span>Filter by Issue Category</span>
         </div>
 
-        <p className="text-sm text-[#525252]">
+        <p className="text-sm text-[#525252] dark:text-[#A7B5AA]">
           Showing{" "}
-          <span className="font-semibold text-[#171717] tabular-nums">
+          <span className="font-semibold text-[#171717] dark:text-[#F1F5F2] tabular-nums">
             {totalFiltered}
           </span>{" "}
           {totalFiltered === 1 ? "civic issue" : "civic issues"}
@@ -64,8 +64,8 @@ export function GalleryFilters({
                 "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all cursor-pointer",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]",
                 isActive
-                  ? "border-[#15803D] bg-[#15803D] text-[#FFFFFF] shadow-[0_2px_8px_-2px_rgba(21,128,61,0.35)]"
-                  : "border-[#E5E5E5] bg-[#FAFAFA] text-[#404040] hover:border-[#15803D]/40 hover:bg-[#F0FDF4] hover:text-[#14532D]"
+                  ? "border-[#228B22] bg-[#228B22] text-[#FFFFFF] shadow-[0_2px_8px_-2px_rgba(34,139,34,0.35)]"
+                  : "border-[#E5E5E5] dark:border-[#26382C] bg-[#FAFAFA] dark:bg-[#111C16] text-[#404040] dark:text-[#A7B5AA] hover:border-[#228B22]/50 hover:bg-[#F0FDF4] dark:hover:bg-[#1B2C21] hover:text-[#14532D] dark:hover:text-[#F1F5F2]"
               )}
             >
               <span>{category}</span>
@@ -74,7 +74,7 @@ export function GalleryFilters({
                   "inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold tabular-nums",
                   isActive
                     ? "bg-[#14532D] text-[#DCFCE7]"
-                    : "bg-[#EDEDED] text-[#525252]"
+                    : "bg-[#EDEDED] dark:bg-[#16231B] text-[#525252] dark:text-[#A7B5AA]"
                 )}
               >
                 {count}

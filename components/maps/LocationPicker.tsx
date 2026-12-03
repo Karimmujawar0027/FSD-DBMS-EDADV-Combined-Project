@@ -144,7 +144,7 @@ export function LocationPicker({
         </div>
 
         {selectedPosition ? (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#262626] bg-[#262626] px-3 py-1 text-xs font-semibold text-[#FAFAFA]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3 py-1 text-xs font-semibold text-[#FFFFFF]">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Pin Confirmed</span>
           </span>

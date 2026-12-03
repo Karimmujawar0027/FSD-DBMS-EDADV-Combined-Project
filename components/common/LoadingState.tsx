@@ -25,11 +25,11 @@ export function LoadingState({
           className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 animate-pulse"
         >
           <div className="flex items-center justify-between gap-4 mb-3">
-            <div className="h-4 w-32 rounded bg-[#E5E5E5]" />
-            <div className="h-5 w-24 rounded-full bg-[#E5E5E5]" />
+            <div className="h-4 w-32 rounded bg-[var(--color-border)]" />
+            <div className="h-5 w-24 rounded-full bg-[var(--color-border)]" />
           </div>
-          <div className="h-5 w-3/4 rounded bg-[#E5E5E5] mb-2" />
-          <div className="h-4 w-full rounded bg-[#EDEDED]" />
+          <div className="h-5 w-3/4 rounded bg-[var(--color-border)] mb-2" />
+          <div className="h-4 w-full rounded bg-[var(--color-bg-secondary)]" />
         </div>
       ))}
     </div>

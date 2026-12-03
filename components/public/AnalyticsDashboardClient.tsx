@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { useTheme } from "next-themes";
 import {
   Area,
   AreaChart,
@@ -49,12 +50,31 @@ const TIME_RANGES: Array<{ value: AnalyticsTimeRange; label: string }> = [
 const EMPTY_SUBSCRIBE = () => () => {};
 
 export function AnalyticsDashboardClient() {
+  const { resolvedTheme } = useTheme();
   const [timeRange, setTimeRange] = useState<AnalyticsTimeRange>("6m");
   const mounted = useSyncExternalStore(
     EMPTY_SUBSCRIBE,
     () => true,
     () => false
   );
+
+  const isDark = mounted && resolvedTheme === "dark";
+  const chartColors = {
+    grid: isDark ? "#26382C" : "#E5E5E5",
+    tick: isDark ? "#A7B5AA" : "#737373",
+    categoryLabel: isDark ? "#F1F5F2" : "#171717",
+    axisLine: isDark ? "#26382C" : "#D4D4D4",
+    tooltipBg: isDark ? "#16231B" : "#FFFFFF",
+    tooltipBorder: isDark ? "#26382C" : "#E5E5E5",
+    tooltipText: isDark ? "#F1F5F2" : "#171717",
+    submittedStroke: isDark ? "#4ADE80" : "#262626",
+    submittedFill: isDark ? "#228B22" : "#E5E5E5",
+    resolvedStroke: isDark ? "#A7B5AA" : "#737373",
+    resolvedFill: isDark ? "#16231B" : "#F5F5F5",
+    barPrimary: isDark ? "#228B22" : "#262626",
+    barSecondary: isDark ? "#4ADE80" : "#A3A3A3",
+    barPending: isDark ? "#26382C" : "#D4D4D4",
+  };
 
   const trendData = DEMO_ANALYTICS_TRENDS[timeRange];
 
@@ -164,23 +184,23 @@ export function AnalyticsDashboardClient() {
                   data={trendData}
                   margin={{ top: 10, right: 12, left: -12, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
                   <XAxis
                     dataKey="month"
-                    tick={{ fontSize: 12, fill: "#737373" }}
-                    axisLine={{ stroke: "#D4D4D4" }}
+                    tick={{ fontSize: 12, fill: chartColors.tick }}
+                    axisLine={{ stroke: chartColors.axisLine }}
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ fontSize: 12, fill: "#737373" }}
+                    tick={{ fontSize: 12, fill: chartColors.tick }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#FFFFFF",
-                      borderColor: "#E5E5E5",
-                      color: "#171717",
+                      backgroundColor: chartColors.tooltipBg,
+                      borderColor: chartColors.tooltipBorder,
+                      color: chartColors.tooltipText,
                       borderRadius: "8px",
                       fontSize: "12px",
                     }}
@@ -190,18 +210,18 @@ export function AnalyticsDashboardClient() {
                     type="monotone"
                     dataKey="submitted"
                     name="Submitted"
-                    stroke="#262626"
-                    fill="#E5E5E5"
-                    fillOpacity={0.75}
+                    stroke={chartColors.submittedStroke}
+                    fill={chartColors.submittedFill}
+                    fillOpacity={isDark ? 0.28 : 0.75}
                     strokeWidth={2}
                   />
                   <Area
                     type="monotone"
                     dataKey="resolved"
                     name="Resolved"
-                    stroke="#737373"
-                    fill="#F5F5F5"
-                    fillOpacity={0.9}
+                    stroke={chartColors.resolvedStroke}
+                    fill={chartColors.resolvedFill}
+                    fillOpacity={isDark ? 0.45 : 0.9}
                     strokeWidth={2}
                   />
                 </AreaChart>
@@ -230,26 +250,26 @@ export function AnalyticsDashboardClient() {
                   layout="vertical"
                   margin={{ top: 4, right: 16, left: 10, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
                   <XAxis
                     type="number"
-                    tick={{ fontSize: 12, fill: "#737373" }}
-                    axisLine={{ stroke: "#D4D4D4" }}
+                    tick={{ fontSize: 12, fill: chartColors.tick }}
+                    axisLine={{ stroke: chartColors.axisLine }}
                     tickLine={false}
                   />
                   <YAxis
                     type="category"
                     dataKey="category"
                     width={118}
-                    tick={{ fontSize: 11, fill: "#171717" }}
+                    tick={{ fontSize: 11, fill: chartColors.categoryLabel }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#FFFFFF",
-                      borderColor: "#E5E5E5",
-                      color: "#171717",
+                      backgroundColor: chartColors.tooltipBg,
+                      borderColor: chartColors.tooltipBorder,
+                      color: chartColors.tooltipText,
                       borderRadius: "8px",
                       fontSize: "12px",
                     }}
@@ -258,13 +278,13 @@ export function AnalyticsDashboardClient() {
                   <Bar
                     dataKey="count"
                     name="Total"
-                    fill="#262626"
+                    fill={chartColors.barPrimary}
                     radius={[0, 4, 4, 0]}
                   />
                   <Bar
                     dataKey="resolved"
                     name="Resolved"
-                    fill="#A3A3A3"
+                    fill={chartColors.barSecondary}
                     radius={[0, 4, 4, 0]}
                   />
                 </BarChart>
@@ -296,26 +316,26 @@ export function AnalyticsDashboardClient() {
                 data={DEMO_WARD_DISTRIBUTION}
                 margin={{ top: 10, right: 12, left: -12, bottom: 24 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
+                <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
                 <XAxis
                   dataKey="ward"
-                  tick={{ fontSize: 11, fill: "#404040" }}
+                  tick={{ fontSize: 11, fill: chartColors.categoryLabel }}
                   angle={-18}
                   textAnchor="end"
                   height={56}
-                  axisLine={{ stroke: "#D4D4D4" }}
+                  axisLine={{ stroke: chartColors.axisLine }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fontSize: 12, fill: "#737373" }}
+                  tick={{ fontSize: 12, fill: chartColors.tick }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#FFFFFF",
-                    borderColor: "#E5E5E5",
-                    color: "#171717",
+                    backgroundColor: chartColors.tooltipBg,
+                    borderColor: chartColors.tooltipBorder,
+                    color: chartColors.tooltipText,
                     borderRadius: "8px",
                     fontSize: "12px",
                   }}
@@ -325,14 +345,14 @@ export function AnalyticsDashboardClient() {
                   dataKey="resolved"
                   name="Resolved"
                   stackId="ward"
-                  fill="#262626"
+                  fill={chartColors.barPrimary}
                   radius={[0, 0, 0, 0]}
                 />
                 <Bar
                   dataKey="pending"
                   name="Active / Pending"
                   stackId="ward"
-                  fill="#D4D4D4"
+                  fill={chartColors.barPending}
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>

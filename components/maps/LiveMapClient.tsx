@@ -146,8 +146,8 @@ function LiveMapClientInner({
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-main)] px-3 py-1 text-xs font-semibold text-[var(--color-navy)]">
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#404040] opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#171717]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-primary)] opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-primary)]" />
             </span>
             Live Map View
           </span>
@@ -178,7 +178,7 @@ function LiveMapClientInner({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-3 py-1.5 text-xs font-semibold transition-colors",
                 viewMode === "map"
-                  ? "bg-[var(--color-navy)] text-[#FAFAFA] shadow-xs"
+                  ? "bg-[var(--color-primary)] text-[#FFFFFF] shadow-xs"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-navy)]"
               )}
             >
@@ -192,7 +192,7 @@ function LiveMapClientInner({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-3 py-1.5 text-xs font-semibold transition-colors",
                 viewMode === "list"
-                  ? "bg-[var(--color-navy)] text-[#FAFAFA] shadow-xs"
+                  ? "bg-[var(--color-primary)] text-[#FFFFFF] shadow-xs"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-navy)]"
               )}
             >

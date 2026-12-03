@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
+import { ThemeToggle } from "@/components/theme/ThemeToggle"
 
 const ROUTE_BREADCRUMBS: Record<string, { section: string; sectionHref: string; page: string }> = {
   "/dashboard": {
@@ -78,13 +79,16 @@ export function SiteHeader() {
         </Breadcrumb>
       </div>
 
-      <Link
-        href="/"
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-colors hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-primary)]"
-      >
-        <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Exit to Public Site</span>
-      </Link>
+      <div className="flex items-center gap-2 shrink-0">
+        <ThemeToggle />
+        <Link
+          href="/"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-colors hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-primary)]"
+        >
+          <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Exit to Public Site</span>
+        </Link>
+      </div>
     </header>
   )
 }

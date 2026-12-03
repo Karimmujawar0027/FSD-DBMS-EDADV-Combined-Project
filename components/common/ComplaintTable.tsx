@@ -27,7 +27,7 @@ export function ComplaintTable({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg)] border border-[#E5E5E5] bg-[#FFFFFF] shadow-[var(--shadow-xs)]",
+        "overflow-hidden rounded-[var(--radius-lg)] border border-[#E5E5E5] dark:border-[#26382C] bg-[#FFFFFF] dark:bg-[#16231B] shadow-[var(--shadow-xs)]",
         className
       )}
     >
@@ -36,32 +36,32 @@ export function ComplaintTable({
         <Table className="border-collapse text-left">
           <TableCaption className="sr-only mt-0">{caption}</TableCaption>
           <TableHeader>
-            <TableRow className="border-b border-[#E5E5E5] bg-[#F5F5F5] hover:bg-[#F5F5F5] text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
-              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373]">
+            <TableRow className="border-b border-[#E5E5E5] dark:border-[#26382C] bg-[#F5F5F5] dark:bg-[#111C16] hover:bg-[#F5F5F5] dark:hover:bg-[#111C16] text-[12px] font-semibold uppercase tracking-wider text-[#737373] dark:text-[#A7B5AA]">
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373] dark:text-[#A7B5AA]">
                 Complaint Reference
               </TableHead>
-              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373]">
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373] dark:text-[#A7B5AA]">
                 Issue
               </TableHead>
-              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373]">
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373] dark:text-[#A7B5AA]">
                 Ward
               </TableHead>
-              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373]">
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373] dark:text-[#A7B5AA]">
                 Date
               </TableHead>
-              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373]">
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-xs font-semibold text-[#737373] dark:text-[#A7B5AA]">
                 Status
               </TableHead>
-              <TableHead scope="col" className="h-auto px-5 py-3.5 text-right text-xs font-semibold text-[#737373]">
+              <TableHead scope="col" className="h-auto px-5 py-3.5 text-right text-xs font-semibold text-[#737373] dark:text-[#A7B5AA]">
                 Action
               </TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-[#E5E5E5] text-sm">
+          <TableBody className="divide-y divide-[#E5E5E5] dark:divide-[#26382C] text-sm">
             {complaints.map((item) => (
               <TableRow
                 key={item.id}
-                className="border-[#E5E5E5] transition-colors hover:bg-[#F5F5F5]"
+                className="border-[#E5E5E5] dark:border-[#26382C] transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#111C16]"
               >
                 <TableCell className="px-5 py-4 font-mono text-xs font-semibold text-[var(--color-navy)] whitespace-nowrap">
                   {item.referenceId}
