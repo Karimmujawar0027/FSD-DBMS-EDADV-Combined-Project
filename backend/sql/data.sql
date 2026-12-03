@@ -1,0 +1,5 @@
+-- ============================================================================
+-- CivicCare / SC2110 DBMS — Data Seed & Bulk Import Placeholder (Phase 2)
+-- Bulk ingestion / INSERT statements for Merged_Dataset_2020-2025_100k.csv
+-- will be added here in Phase 2.
+-- ============================================================================
