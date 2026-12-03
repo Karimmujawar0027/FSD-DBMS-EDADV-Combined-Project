@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { getSiteUrl } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 
 const inter = localFont({
@@ -19,6 +20,7 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
   title: {
     default: "CivicCare — Smart Public Complaint Management & Analytics Platform",
     template: "%s | CivicCare",
@@ -32,6 +34,20 @@ export const metadata: Metadata = {
     "Civic Tech",
     "Urban Analytics",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "CivicCare",
+    title: "CivicCare — Smart Public Complaint Management & Analytics Platform",
+    description:
+      "Report civic issues, track municipal action, and explore transparent ward-level analytics for Solapur.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CivicCare — Civic Intelligence Platform",
+    description:
+      "Report civic issues, track municipal action, and explore transparent ward-level analytics for Solapur.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
